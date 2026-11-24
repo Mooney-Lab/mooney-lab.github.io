@@ -73,6 +73,8 @@ a:hover{border-color:var(--blue);}
 ul,ol{padding-left:20px;margin-bottom:14px;}
 li{margin-bottom:5px;}
 code{font-family:var(--mono);font-size:12.5px;background:var(--sf2);border:1px solid var(--bd);border-radius:2px;padding:1px 5px;color:var(--ink);}
+pre{margin:10px 0;overflow-x:auto;}
+pre code{display:block;background:var(--ink);color:#e8e6dc;border:none;border-radius:3px;padding:11px 16px;font-size:12.5px;line-height:1.7;white-space:pre;word-break:normal;}
 
 /* STEP */
 .step{display:flex;gap:18px;margin:28px 0;padding:22px 24px;background:var(--sf);border:1px solid var(--bd);border-radius:3px;}
@@ -358,6 +360,10 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   <h2>Map rsIDs to Genomic Coordinates</h2>
 
   <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> For every rsID from Step 1, retrieve its chromosome and 1-based position (<code>posEnd</code>, col[3]) from snp151.txt.gz. Output a table with your own header row — columns: <code>rsID, chr, posStart, posEnd, alleles</code>. This table bridges the GWAS rsIDs to the positions used in the allele count files.</p></div>
+
+  <div class="box tip" style="flex-direction:column;gap:6px"><div style="display:flex;gap:12px;align-items:flex-start"><span class="box-icon">⬇️</span><p style="margin:0"><strong>Download snp151.txt.gz</strong> from UCSC (hg38, ~7 GB compressed). Run this once from your project directory — it only needs to be downloaded once and shared across the group:</p></div>
+  <pre><code>wget https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151.txt.gz</code></pre>
+  <p style="margin:0 0 0 0">Do <strong>not</strong> decompress it — the streaming script in step 2a reads it directly from the compressed file using Python's <code>gzip</code> module, which is far faster and uses a fraction of the disk space.</p></div>
 
   <div class="step">
     <div class="step-n">2a</div>
