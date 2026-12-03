@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cancer PopGen Project Guide · Mooney Lab · QBIO 475</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #f7f6f2;
+  --sf:     #ffffff;
+  --sf2:    #eeedea;
+  --bd:     #dddbd5;
+  --ink:    #1a1916;
+  --mid:    #50504a;
+  --dim:    #9a9890;
+  --red:    #b83228;
+  --redl:   #fdf1f0;
+  --teal:   #1a6b65;
+  --teall:  #edf5f4;
+  --amber:  #7a4b00;
+  --amberl: #fef8ed;
+  --blue:   #1e4a8a;
+  --bluel:  #edf2fb;
+  --mono:   'DM Mono', monospace;
+  --sans:   'DM Sans', system-ui, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#16150f; --sf:#1e1d16; --sf2:#27261d; --bd:#38362c;
+    --ink:#edebd8; --mid:#b0ad98; --dim:#6a6858;
+    --red:#d95f52; --redl:#2a100e;
+    --teal:#3db8b0; --teall:#0d2422;
+    --amber:#e8a93a; --amberl:#241800;
+    --blue:#6b9fe0; --bluel:#0d1e36;
+  }
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0;}
+html{scroll-padding-top:calc(52px + env(safe-area-inset-top,0px));}
+body{font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--mid);background:var(--bg);}
+
+/* NAV */
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);z-index:200;display:flex;align-items:center;padding:0 28px;height:52px;gap:0;overflow-x:auto;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+.nbrand{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--red);margin-right:20px;white-space:nowrap;flex-shrink:0;}
+nav a{font-family:var(--mono);font-size:11px;color:var(--dim);text-decoration:none;padding:0 11px;height:52px;display:flex;align-items:center;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;flex-shrink:0;}
+nav a:hover{color:var(--ink);}
+
+/* HERO */
+.hero{padding:60px 28px 52px;max-width:860px;margin:0 auto;border-bottom:2px solid var(--ink);}
+.hero-label{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;}
+h1{font-size:clamp(30px,5vw,52px);font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:18px;max-width:600px;}
+.hero p{max-width:560px;font-size:17px;font-weight:300;margin-bottom:28px;line-height:1.7;}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{font-family:var(--mono);font-size:11px;padding:3px 9px;border:1px solid var(--bd);border-radius:2px;color:var(--dim);}
+
+/* BODY */
+.page{max-width:860px;margin:0 auto;padding:0 28px 100px;}
+
+/* SECTION */
+.section{margin-top:68px;scroll-margin-top:64px;}
+.sec-label{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+h2{font-size:24px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:20px;}
+h3{font-size:17px;font-weight:600;color:var(--ink);margin:30px 0 8px;}
+h4{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px;}
+p{margin-bottom:14px;}
+strong{font-weight:600;color:var(--ink);}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;}
+a:hover{border-color:var(--blue);}
+ul,ol{padding-left:20px;margin-bottom:14px;}
+li{margin-bottom:5px;}
+code{font-family:var(--mono);font-size:12.5px;background:var(--sf2);border:1px solid var(--bd);border-radius:2px;padding:1px 5px;color:var(--ink);}
+
+/* STEP */
+.step{display:flex;gap:18px;margin:28px 0;padding:22px 24px;background:var(--sf);border:1px solid var(--bd);border-radius:3px;}
+.step-n{font-family:var(--mono);font-size:12px;font-weight:500;width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bluel);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 20%,transparent);border-radius:2px;margin-top:2px;}
+.step-body{flex:1;min-width:0;}
+.step-title{font-weight:600;color:var(--ink);font-size:16px;margin-bottom:6px;}
+.step-body p{font-size:15px;margin-bottom:8px;}
+.step-body ul{font-size:15px;}
+
+/* CALLOUT */
+.box{display:flex;gap:12px;padding:13px 16px;border-radius:3px;margin:16px 0;font-size:14.5px;line-height:1.65;}
+.box-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.box.watch{background:var(--amberl);border:1px solid color-mix(in srgb,var(--amber) 28%,transparent);}
+.box.tip{background:var(--teall);border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);}
+.box.goal{background:var(--bluel);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);}
+.box.req{background:var(--redl);border:1px solid color-mix(in srgb,var(--red) 22%,transparent);}
+.box p{margin:0;color:var(--ink);}
+
+/* FILE LAYOUT */
+.file-block{background:var(--ink);color:#e8e6dc;font-family:var(--mono);font-size:12.5px;line-height:1.9;border-radius:3px;padding:18px 20px;margin:14px 0;overflow-x:auto;}
+.file-block .hdr{color:#7ec8c4;font-weight:500;}
+.file-block .dim{color:#6a6858;}
+.file-block .hi{color:#f0b85c;}
+.file-block .grn{color:#8ecb8e;}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin:14px 0;}
+table{border-collapse:collapse;width:100%;font-size:14px;}
+th{background:var(--sf2);font-family:var(--mono);font-size:11px;font-weight:500;padding:8px 12px;text-align:left;border:1px solid var(--bd);color:var(--ink);}
+td{padding:8px 12px;border:1px solid var(--bd);color:var(--mid);vertical-align:top;font-size:14px;}
+tr:nth-child(even) td{background:var(--sf);}
+
+/* FORMULA */
+.formula{font-family:var(--mono);font-size:14px;text-align:center;padding:16px 20px;background:var(--sf);border:1px solid var(--bd);border-radius:3px;margin:14px 0;color:var(--ink);line-height:2;}
+
+/* PIPELINE STRIP */
+.pipe{display:flex;align-items:stretch;gap:0;margin:28px 0;border:1px solid var(--bd);border-radius:3px;overflow:hidden;}
+.pipe-item{flex:1;padding:14px 10px;text-align:center;border-right:1px solid var(--bd);background:var(--sf);}
+.pipe-item:last-child{border-right:none;}
+.pipe-item.active{background:var(--bluel);}
+.pipe-num{font-family:var(--mono);font-size:10px;color:var(--dim);display:block;margin-bottom:4px;}
+.pipe-item.active .pipe-num{color:var(--blue);}
+.pipe-label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;display:block;}
+.pipe-sub{font-size:11px;color:var(--dim);display:block;margin-top:2px;line-height:1.3;}
+
+/* FIGURE MOCKUP */
+.fig-wrap{margin:20px 0;}
+.fig-caption{font-size:13px;color:var(--mid);margin-top:8px;font-style:italic;line-height:1.5;}
+.fig-caption strong{font-style:normal;color:var(--ink);}
+svg.mock{width:100%;border:1px solid var(--bd);border-radius:3px;background:var(--sf);display:block;}
+.fig-note{padding:10px 14px;background:var(--sf2);border-left:3px solid var(--teal);font-size:13px;line-height:1.55;margin:14px 0;color:var(--mid);}
+
+/* PERSON ASSIGNMENT */
+.assign{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--red);background:var(--redl);border:1px solid color-mix(in srgb,var(--red) 22%,transparent);border-radius:2px;padding:2px 8px;margin-bottom:12px;}
+
+/* HR */
+hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
+
+@media(max-width:600px){
+  nav,.hero,.page{padding-left:16px;padding-right:16px;}
+  .step{flex-direction:column;gap:10px;}
+  .pipe{flex-wrap:wrap;}
+  .pipe-item{border-right:none;border-bottom:1px solid var(--bd);min-width:45%;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nbrand">Mooney Lab · QBIO 475</span>
+  <a href="#overview">Overview</a>
+  <a href="#files">Input Files</a>
+  <a href="#step1">Step 1</a>
+  <a href="#step2">Step 2</a>
+  <a href="#step3">Step 3</a>
+  <a href="#step4">Step 4</a>
+  <a href="#step5">Step 5</a>
+  <a href="#figures">Figures</a>
+  <a href="#writeup">Write-up</a>
+    <a href="#future-directions">Future Directions</a>
+</nav>
+
+<!-- ═══════════════════════════════════ HERO -->
+<div class="hero">
+  <div class="hero-label">QBIO 475 · Statistical and Evolutionary Genetics · Fall 2026</div>
+  <h1>Cancer PopGen<br>Project Guide</h1>
+  <p>A reference for navigating the data pipeline — from the GWAS Catalog through allele frequency computation, F<sub>ST</sub>, Watterson's θ, and nucleotide diversity (π). The code is yours to write; this guide explains what each step needs to accomplish and what to watch out for along the way.</p>
+  <div class="pill-row">
+    <span class="pill">R / Rmd</span>
+    <span class="pill">Python</span>
+    <span class="pill">GWAS Catalog</span>
+    <span class="pill">1000 Genomes</span>
+    <span class="pill">snp151 · hg38</span>
+    <span class="pill">ggplot2</span>
+    <span class="pill">Due Dec 15 · 1 pm</span>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ═══════════════════════════════════ OVERVIEW -->
+<div class="section" id="overview">
+  <div class="sec-label">00 · Overview</div>
+  <h2>The Big Picture</h2>
+
+  <p>Your central question: <strong>do cancer-associated GWAS variants show different allele frequency patterns across global populations compared to random background variants?</strong> Three data sources connect through a shared key — the <strong>rsID</strong> — and you will build that connection step by step.</p>
+
+  <div class="pipe">
+    <div class="pipe-item active">
+      <span class="pipe-num">STEP 1</span>
+      <span class="pipe-label">GWAS Catalog</span>
+      <span class="pipe-sub">Clean rsIDs + risk alleles → focal chromosome</span>
+    </div>
+    <div class="pipe-item active">
+      <span class="pipe-num">STEP 2</span>
+      <span class="pipe-label">snp151 lookup</span>
+      <span class="pipe-sub">rsID → CHR + posEnd (1-based)</span>
+    </div>
+    <div class="pipe-item active">
+      <span class="pipe-num">STEP 3</span>
+      <span class="pipe-label">Allele counts</span>
+      <span class="pipe-sub">POS → counts → freq + MAF</span>
+    </div>
+    <div class="pipe-item active">
+      <span class="pipe-num">STEP 4</span>
+      <span class="pipe-label">F<sub>ST</sub> + θ + π</span>
+      <span class="pipe-sub">Divergence + diversity</span>
+    </div>
+    <div class="pipe-item active">
+      <span class="pipe-num">STEP 5</span>
+      <span class="pipe-label">Figures</span>
+      <span class="pipe-sub">MAF · FST · SFS · π</span>
+    </div>
+  </div>
+
+  <h3>Five 1000 Genomes super-populations</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Code</th><th>Label</th><th>Example sub-populations</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AFR</strong></td><td>African</td><td>YRI, LWK, GWD, MSL, ESN, ACB, ASW</td></tr>
+        <tr><td><strong>AMR</strong></td><td>Admixed American</td><td>MXL, PUR, CLM, PEL</td></tr>
+        <tr><td><strong>EAS</strong></td><td>East Asian</td><td>CHB, JPT, CHS, CDX, KHV</td></tr>
+        <tr><td><strong>EUR</strong></td><td>European</td><td>CEU, TSI, FIN, GBR, IBS</td></tr>
+        <tr><td><strong>SAS</strong></td><td>South Asian</td><td>GIH, PJL, BEB, STU, ITU</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ INPUT FILES -->
+<div class="section" id="files">
+  <div class="sec-label">Reference · Input file formats</div>
+  <h2>What Your Input Files Look Like</h2>
+  <p>Before writing any code, make sure you understand the structure of all three input sources. Misreading a column or index is the most common source of errors in this project.</p>
+
+  <h3>GWAS Catalog download (.tsv)</h3>
+  <p>Downloaded from <a href="https://www.ebi.ac.uk/gwas/" target="_blank">ebi.ac.uk/gwas</a>. Tab-separated with a header row. Key columns:</p>
+  <div class="file-block">
+<span class="hdr">SNPS                    STRONGEST.SNP.RISK.ALLELE   CHR_ID  CHR_POS    SNP_ID_CURRENT   DISEASE.TRAIT</span>
+<span class="grn">rs4430796</span>               <span class="grn">rs4430796-A</span>                 <span class="hi">17</span>      <span class="hi">36098040</span>   <span class="grn">4430796</span>          Prostate cancer
+<span class="grn">rs10187424;rs1859962</span>    <span class="grn">rs1859962-G</span>                 <span class="hi">17;17</span>   <span class="hi">36027438;6…</span><span class="grn">1859962</span>          Prostate cancer
+<span class="grn">rs16901979-A</span>            <span class="grn">rs16901979-A</span>                <span class="hi">8</span>       <span class="hi">128194800</span>  <span class="grn">16901979</span>         Prostate cancer
+<span class="dim">...                     ...                         ...     ...        ...              ...</span>
+  </div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Three problems you will encounter and must fix.</strong><br>
+  (1) <strong>Allele-annotated rsIDs in the SNPS column</strong> — entries like <code>rs16901979-A</code> are rsID + risk allele joined by a dash. Strip the allele suffix before using the rsID for coordinate lookup.<br>
+  (2) <strong>Multiple rsIDs in one row</strong> — entries like <code>rs10187424;rs1859962</code> need to be split so each row represents exactly one SNP. After splitting, verify the number of rsIDs equals the number of positions — rows where they disagree are ambiguous and should be dropped.<br>
+  (3) <strong><code>SNP_ID_CURRENT</code> lacks the "rs" prefix</strong> — the catalog stores updated rsIDs as bare numbers (e.g., <code>4430796</code>). Prepend "rs" before using this column, and fall back to <code>SNPS</code> when it is empty.</p></div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>CHR_ID needs cleaning.</strong> The chromosome column can contain non-numeric entries: "X", "Y", "MT", combined values like "1;2", or entries with extra characters. The frq.count files only cover autosomes 1–22 — filter to integer chromosome IDs only, then convert to integer type for sorting.</p></div>
+
+  <h3>snp151.txt.gz (UCSC hg38 dbSNP)</h3>
+  <p><strong>No header row. Tab-separated. Large (~7 GB compressed.</strong>) The columns are at fixed zero-based positions. When you write your output file you will need to <strong>assign your own column names</strong> — we suggest the names below so they are easier to work with downstream. Only five columns matter for this project:</p>
+  <div class="file-block">
+<span class="dim"># Raw file — NO header. Columns shown with zero-based index:</span>
+
+<span class="dim">col[0]</span>  bin       <span class="dim">→  internal UCSC bin (ignore)</span>
+<span class="hi">col[1]</span>  chrom     <span class="dim">→  chromosome with "chr" prefix, e.g.</span> <span class="grn">chr1</span>
+<span class="dim">col[2]</span>  posStart  <span class="dim">→  0-based start (ignore — do NOT use for joining)</span>
+<span class="grn">col[3]</span>  posEnd    <span class="dim">→  1-based end position — THIS is what matches frq.count POS</span>
+<span class="grn">col[4]</span>  rsID      <span class="dim">→  SNP name, e.g.</span> <span class="grn">rs775809821</span>
+<span class="dim">col[5]</span>  score     <span class="dim">→  ignore</span>
+  <span class="dim">...   (columns 6–8 ignored)</span>
+<span class="dim">col[9]</span>  alleles   <span class="dim">→  observed alleles, e.g.</span> <span class="grn">A/C</span>
+
+<span class="dim"># Example data rows:</span>
+<span class="dim">585</span>  <span class="hi">chr1</span>  <span class="dim">10019</span>  <span class="grn">10020</span>  <span class="grn">rs775809821</span>   <span class="dim">0  ...  A/C</span>
+<span class="dim">585</span>  <span class="hi">chr1</span>  <span class="dim">10037</span>  <span class="grn">10038</span>  <span class="grn">rs978760828</span>   <span class="dim">0  ...  A/C</span>
+<span class="dim">585</span>  <span class="hi">chr1</span>  <span class="dim">10041</span>  <span class="grn">10042</span>  <span class="grn">rs1008829651</span>  <span class="dim">0  ...  A/T</span>
+<span class="dim">...  ...   ...    ...    ...            ...  ...  ...</span>
+
+<span class="dim"># When you write your output, assign these column names:</span>
+<span class="hdr">rsID          chr    posStart  posEnd  alleles</span>
+<span class="grn">rs775809821</span>   <span class="hi">chr1</span>   <span class="dim">10019</span>     <span class="grn">10020</span>   <span class="grn">A/C</span>
+<span class="grn">rs978760828</span>   <span class="hi">chr1</span>   <span class="dim">10037</span>     <span class="grn">10038</span>   <span class="grn">A/C</span>
+  </div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Use <code>posEnd</code> (col[3]), not <code>posStart</code> (col[2]).</strong> The frq.count files record SNP positions as 1-based coordinates that match <code>posEnd</code>. If you join on <code>posStart</code> you will lose the vast majority of your matches — <code>posStart</code> is 0-based and off by one. The chromosome column uses a "chr" prefix (e.g., <code>chr1</code>) — strip this when joining to frq.count files, which use bare integers.</p></div>
+
+  <h3>*.frq.count files (1000 Genomes allele counts)</h3>
+  <p>One file per super-population × chromosome (e.g., <code>AFR_chr6.frq.count</code>). Tab-separated with a header row. The last two columns encode allele-count pairs.</p>
+  <div class="file-block">
+<span class="hdr">CHROM   POS      N_ALLELES   N_CHR   {ALLELE:COUNT}        {ALLELE:COUNT}</span>
+<span class="hi">6</span>       <span class="grn">778574</span>   2           <span class="hi">1286</span>    <span class="grn">T:1285</span>               <span class="grn">C:1</span>
+<span class="hi">6</span>       <span class="grn">779216</span>   2           <span class="hi">1286</span>    <span class="grn">T:1241</span>               <span class="grn">C:45</span>
+<span class="hi">6</span>       <span class="grn">785001</span>   2           <span class="hi">1286</span>    <span class="grn">G:1254</span>               <span class="grn">T:32</span>
+<span class="dim">...     ...      ...         ...     ...                  ...</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>Meaning</th><th>How you use it</th></tr></thead>
+      <tbody>
+        <tr><td><code>CHROM</code></td><td>Chromosome number (integer, no "chr" prefix)</td><td>Filter to your focal chromosome</td></tr>
+        <tr><td><code>POS</code></td><td>Position (1-based) — matches <code>posEnd</code> from snp151 (col[3])</td><td>Join key to your coordinate table</td></tr>
+        <tr><td><code>N_CHR</code></td><td>Total chromosomes sampled in this population</td><td>Denominator for all frequency calculations</td></tr>
+        <tr><td><code>{ALLELE:COUNT}</code></td><td>Space-separated allele:count pairs (e.g., <code>T:1285 C:1</code>)</td><td>Split on ":" to get allele identity and count</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Allele frequency formula.</strong> For each allele: frequency = count ÷ N_CHR. The <strong>minor allele frequency (MAF)</strong> is the smaller of the two frequencies — always between 0 and 0.5. Use MAF for all your distribution plots so comparisons across populations are not affected by which allele is labeled "reference."</p></div>
+</div>
+
+<!-- ═══════════════════════════════════ STEP 1 -->
+<div class="section" id="step1">
+  <div class="sec-label">Step 01 · R / Rmd</div>
+  <h2>Process the GWAS Catalog</h2>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> Load all your GWAS Catalog TSV files, clean the messy fields, identify which chromosome has the most associated variants (your <em>focal chromosome</em>), and output two clean files: a full processed table and a plain list of rsIDs for the coordinate lookup.</p></div>
+
+  <div class="step">
+    <div class="step-n">1a</div>
+    <div class="step-body">
+      <div class="step-title">Load all GWAS Catalog files into one data frame</div>
+      <p>Place all your downloaded TSVs in one folder. Read every file matching the naming pattern, stack them into a single data frame, and parse the cancer type from the filename. Report the total number of rows, unique studies (PubMed IDs), and unique disease traits — these numbers go in your Methods section.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">1b</div>
+    <div class="step-body">
+      <div class="step-title">Clean the SNPS and STRONGEST.SNP.RISK.ALLELE columns</div>
+      <p>Address the three problems described in the file format section above. After cleaning:</p>
+      <ul>
+        <li>Every entry in your rsID column should match the pattern <code>^rs[0-9]+$</code> — a bare rsID with no allele suffix.</li>
+        <li>Rows where the number of rsIDs does not equal the number of chromosome positions should be dropped before you expand multi-SNP rows.</li>
+        <li>Use <code>SNP_ID_CURRENT</code> as your primary rsID (it reflects rsID merges), falling back to <code>SNPS</code> when <code>SNP_ID_CURRENT</code> is empty. Make sure to prepend "rs" since the catalog omits it.</li>
+        <li>Drop rows with obvious multi-allelic risk alleles (e.g., risk allele listed as two or more bases like "AC").</li>
+      </ul>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Check your counts at each filter step.</strong> Print how many rows remain after each operation. Unexpectedly large drops are a sign that a regex is too aggressive. Keep a note of your starting and ending SNP counts for the Methods section.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">1c</div>
+    <div class="step-body">
+      <div class="step-title">Find your focal chromosome</div>
+      <p>Count the number of unique SNPs per chromosome (de-duplicate rsIDs first so you don't inflate counts). The chromosome with the most associated variants is your <strong>focal chromosome</strong> — you will do all downstream allele frequency and F<sub>ST</sub> analysis on these SNPs. Make a bar chart of SNP counts per chromosome for your Methods or Results.</p>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>You need at least 100 associated SNPs.</strong> If your focal chromosome alone has fewer than 100 unique associations, do not stop at one chromosome. Add the next-highest chromosomes (2nd, 3rd, … by SNP count) until your combined set reaches 100 or more. Use all of these chromosomes together as your focal set for all downstream analyses — and document which chromosomes you included in your Methods.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">1d</div>
+    <div class="step-body">
+      <div class="step-title">Write output files and Methods tables</div>
+      <p>You need three output files from this step:</p>
+      <ul>
+        <li><strong>Full processed table</strong> — all cleaned columns, all chromosomes.</li>
+        <li><strong>Unique rsID list</strong> — one rsID per line, no header, no quotes. This is the input for Step 2.</li>
+        <li><strong>Per-chromosome rsID files</strong> — one file per cancer-type × chromosome combination, for use in Step 3.</li>
+      </ul>
+      <p>You also have everything you need to build two summary tables for your <strong>Methods section</strong>. Create these now while the data is fresh:</p>
+      <div class="box tip"><span class="box-icon">📋</span><p><strong>Table 1 — Associations per chromosome.</strong> After cleaning and de-duplicating, report the number of unique associated SNPs on each chromosome (autosomes 1–22). Include a column for chromosome number and a column for SNP count. Highlight or note which chromosome(s) you selected as your focal chromosome. This table goes in the Data Sources subsection of Methods and helps the reader understand why you chose the focal chromosome you did.</p></div>
+      <div class="box tip"><span class="box-icon">📋</span><p><strong>Table 2 — Study and ancestry representation.</strong> Summarise the studies in your GWAS Catalog download. Report: total number of unique studies (by PubMed ID), total number of associations, and a breakdown of ancestries or ethnicities represented in the <code>INITIAL.SAMPLE.SIZE</code> column. Group similar terms (e.g., "European", "European ancestry", "White" → European). This table goes in the Data Sources subsection of Methods and directly supports your Limitations section discussion of GWAS ancestry bias.</p></div>
+    </div>
+  </div>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Ancestry in INITIAL.SAMPLE.SIZE.</strong> The <code>INITIAL.SAMPLE.SIZE</code> column contains free-text descriptions of who was enrolled (e.g., "1,034 European ancestry individuals"). Extracting ancestry terms from this column is a good starting point for quantifying ancestry bias in your GWAS catalog download — useful for the Limitations section.</p></div>
+</div>
+
+<!-- ═══════════════════════════════════ STEP 2 -->
+<div class="section" id="step2">
+  <div class="sec-label">Step 02 · Python (recommended)</div>
+  <h2>Map rsIDs to Genomic Coordinates</h2>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> For every rsID from Step 1, retrieve its chromosome and 1-based position (<code>posEnd</code>, col[3]) from snp151.txt.gz. Output a table with your own header row — columns: <code>rsID, chr, posStart, posEnd, alleles</code>. This table bridges the GWAS rsIDs to the positions used in the allele count files. Remember: if you are using multiple chromosomes to reach the 100-SNP minimum, run this step across all of your focal chromosomes and combine the output before proceeding.</p></div>
+
+  <div class="step">
+    <div class="step-n">2a</div>
+    <div class="step-body">
+      <div class="step-title">Stream through snp151.txt.gz — do not try to load it all at once</div>
+      <p>snp151.txt.gz is ~7 GB compressed. Loading it entirely into memory will crash most laptops. Instead, open the file as a stream, read one line at a time, check whether the rsID in column 4 (zero-indexed) is in your target set, and write matching rows to an output file. Remove each found rsID from your search set as you go — this speeds up future lookups and lets you stop early once all rsIDs are found.</p>
+      <p>Write the output with a header line: <code>rsID  chr  start  end  alleles</code>.</p>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Some rsIDs will not be found.</strong> A small fraction of GWAS Catalog rsIDs have been retired, merged into other IDs, or are not present in snp151. Losing roughly 0.1–1% is normal. Write a separate file listing the missing rsIDs so you can inspect them. Report how many were lost in your Methods section.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">2b</div>
+    <div class="step-body">
+      <div class="step-title">Filter back to your focal chromosome in R</div>
+      <p>Load the output from 2a into R. Filter to rows where the chromosome matches your focal chromosome (remember snp151 uses the <code>chr6</code> format — strip the prefix when needed). Remove any duplicate rsID entries, keeping one row per rsID. The <code>posEnd</code> column is the 1-based position you will join against <code>POS</code> in the frq.count files.</p>
+    </div>
+  </div>
+</div>
+
+
+  <div class="box goal" style="margin-top:28px"><span class="box-icon">🗺️</span><p><strong>How the three files join together.</strong> snp151.txt is purely a coordinate lookup — it does not contain allele counts. The two-step join below is the only way to connect a GWAS rsID to AC and AN values.</p></div>
+
+  <div style="margin:20px 0;overflow-x:auto">
+    <table style="border-collapse:collapse;font-size:12px;font-family:var(--mono);width:100%;min-width:720px">
+      <thead>
+        <tr>
+          <th colspan="2" style="background:#534AB7;color:#fff;padding:7px 12px;border-radius:6px 6px 0 0;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.02em">GWAS Catalog</th>
+          <td rowspan="2" style="border:none;background:transparent;text-align:center;vertical-align:middle;padding:0 8px;min-width:90px">
+            <svg width="80" height="22" style="display:block;margin:0 auto 4px"><defs><marker id="jma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/></marker></defs><line x1="4" y1="11" x2="72" y2="11" stroke="#534AB7" stroke-width="2" marker-end="url(#jma)"/></svg>
+            <span style="font-family:var(--sans);font-size:10px;font-weight:600;color:#534AB7;background:#EEEDFE;border:1px solid #AFA9EC;border-radius:4px;padding:2px 5px;white-space:nowrap">JOIN on rsID</span>
+          </td>
+          <th colspan="3" style="background:#0F6E56;color:#fff;padding:7px 12px;border-radius:6px 6px 0 0;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.02em">snp151.txt <span style="font-weight:400;opacity:.8">(coordinate map)</span></th>
+          <td rowspan="2" style="border:none;background:transparent;text-align:center;vertical-align:middle;padding:0 8px;min-width:90px">
+            <svg width="80" height="22" style="display:block;margin:0 auto 4px"><defs><marker id="jmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/></marker></defs><line x1="4" y1="11" x2="72" y2="11" stroke="#0F6E56" stroke-width="2" marker-end="url(#jmb)"/></svg>
+            <span style="font-family:var(--sans);font-size:10px;font-weight:600;color:#085041;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:4px;padding:2px 5px;white-space:nowrap">JOIN chr+pos</span>
+          </td>
+          <th colspan="4" style="background:#993C1D;color:#fff;padding:7px 12px;border-radius:6px 6px 0 0;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.02em">*.frq.count</th>
+        </tr>
+        <tr style="background:#f1efe8">
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#3C3489;box-shadow:inset 0 0 0 2px #534AB7">chr</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#3C3489;box-shadow:inset 0 0 0 2px #534AB7">"rs" + SNP_ID_CURRENT</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#085041;box-shadow:inset 0 0 0 2px #0F6E56">chr</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#3C3489;box-shadow:inset 0 0 0 2px #534AB7">rsID</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#085041;box-shadow:inset 0 0 0 2px #0F6E56">posEnd</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#085041;box-shadow:inset 0 0 0 2px #0F6E56">chr</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;color:#085041;box-shadow:inset 0 0 0 2px #0F6E56">POS</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">Allele count (AC)</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">AN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">9</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs1333049</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">chr9</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs1333049</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">22125504</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">9</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">22125504</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">694</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">1008</td>
+        </tr>
+        <tr style="background:#faf9f6">
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">17</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs4430796</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">chr17</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs4430796</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">36102281</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">17</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">36102281</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">919</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">1008</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">10</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs2981582</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">chr10</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#3C3489">rs2981582</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">89692955</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">10</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;color:#085041">89692955</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">507</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px">1008</td>
+        </tr>
+        <tr style="background:#faf9f6">
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:none;background:transparent"></td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+          <td style="border:1px solid #dddbd5;padding:5px 10px;color:#9a9890">···</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="text-align:center;margin:12px 0 4px;font-size:18px;color:var(--dim)">↓</div>
+    <div style="text-align:center;font-size:11px;color:var(--dim);margin-bottom:6px;font-family:var(--sans)">After both joins — one row per SNP; compute MAF = min(p, 1 − p), where p = AC / AN</div>
+
+    <table style="border-collapse:collapse;font-size:12px;font-family:var(--mono);width:100%;min-width:720px">
+      <thead>
+        <tr><th colspan="7" style="background:#854F0B;color:#fff;padding:7px 12px;border-radius:6px 6px 0 0;text-align:center;font-family:var(--sans);font-size:12px">Joined result</th></tr>
+        <tr style="background:#f1efe8">
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">chr</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">rsID</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">posEnd</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">Allele count (AC)</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px">AN</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;background:#FAEEDA;color:#633806">Allele frequency p = AC / AN</th>
+          <th style="border:1px solid #dddbd5;padding:6px 10px;font-size:11px;background:#FAEEDA;color:#633806">MAF = min(p, 1 − p)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="border:1px solid #dddbd5;padding:5px 10px">9</td><td style="border:1px solid #dddbd5;padding:5px 10px">rs1333049</td><td style="border:1px solid #dddbd5;padding:5px 10px">22125504</td><td style="border:1px solid #dddbd5;padding:5px 10px">694</td><td style="border:1px solid #dddbd5;padding:5px 10px">1008</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">0.689</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">→ 0.311</td></tr>
+        <tr style="background:#faf9f6"><td style="border:1px solid #dddbd5;padding:5px 10px">17</td><td style="border:1px solid #dddbd5;padding:5px 10px">rs4430796</td><td style="border:1px solid #dddbd5;padding:5px 10px">36102281</td><td style="border:1px solid #dddbd5;padding:5px 10px">919</td><td style="border:1px solid #dddbd5;padding:5px 10px">1008</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">0.912</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">→ 0.088</td></tr>
+        <tr><td style="border:1px solid #dddbd5;padding:5px 10px">10</td><td style="border:1px solid #dddbd5;padding:5px 10px">rs2981582</td><td style="border:1px solid #dddbd5;padding:5px 10px">89692955</td><td style="border:1px solid #dddbd5;padding:5px 10px">507</td><td style="border:1px solid #dddbd5;padding:5px 10px">1008</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">0.503</td><td style="border:1px solid #dddbd5;padding:5px 10px;font-weight:600;background:#FAEEDA;color:#412402">→ 0.497</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Join on posEnd, not posStart.</strong> snp151.txt col[3] is <code>posEnd</code> (1-based). The frq.count <code>POS</code> column is also 1-based posEnd. Always join these two. <code>posStart</code> is 0-based and off by one — your join will fail silently and return few or no matches. Also note that snp151 stores chromosome as <code>chr9</code> format; strip the "chr" prefix before joining to the frq.count chromosome column.</p></div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>SNP_ID_CURRENT needs "rs" prepended.</strong> The GWAS Catalog stores the numeric ID only (e.g., <code>1333049</code>). Paste "rs" in front in R: <code>paste0("rs", gwas$SNP_ID_CURRENT)</code>. When SNP_ID_CURRENT is empty, fall back to the SNPS column — but clean allele suffixes (e.g., strip "-A" from "rs1333049-A") first.</p></div>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Your focal chromosome is the one with the most GWAS associations.</strong> After Step 1, count unique rsIDs per chromosome (de-duplicate first). The chromosome with the highest count is your <strong>focal chromosome</strong> — filter snp151 output and frq.count to that chromosome before running this join. This keeps comparisons controlled and file sizes tractable.</p></div>
+
+<!-- ═══════════════════════════════════ STEP 3 -->
+<div class="section" id="step3">
+  <div class="sec-label">Step 03 · R</div>
+  <h2>Compute Allele Frequencies</h2>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> For each of the five super-populations, parse the frq.count file for your focal chromosome(s), join to your coordinate table on <code>POS == posEnd</code>, compute per-allele frequencies and MAF, and identify which frequency corresponds to the GWAS risk allele.</p></div>
+
+  <div class="step">
+    <div class="step-n">3a</div>
+    <div class="step-body">
+      <div class="step-title">Parse frq.count files and compute frequencies</div>
+      <p>Write a single function that reads one frq.count file for one population. Inside it, skip the header, split the <code>ALLELE:COUNT</code> strings on ":" to get allele identity and raw count, then divide each count by <code>N_CHR</code> to get frequency. Compute MAF as the smaller of the two allele frequencies (equivalently, MAF = min(p, 1 − p) for a biallelic SNP). Keep the allele identities and counts as well as MAF. Call this function in a loop over all five populations and stack the results.</p>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Join on POS == posEnd.</strong> The frq.count POS column is 1-based and matches snp151's <code>posEnd</code> (col[3]). Join on this; joining on <code>posStart</code> (col[2]) will lose most matches because posStart is 0-based and off by one.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">3b</div>
+    <div class="step-body">
+      <div class="step-title">Look up the risk allele frequency specifically</div>
+      <p>After joining, bring in the risk allele column from your cleaned GWAS table. For each SNP in each population, look up whether the risk allele matches the REF or ALT allele in the frq.count file and record the appropriate frequency. Rows where the risk allele matches neither (e.g., allele listed as "?" in the catalog) should be filtered out. This risk allele frequency — not MAF — is what you plot for associated variants in the allele frequency figures.</p>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Risk allele frequency ≠ MAF.</strong> The risk allele may be common in one population and rare in another. MAF is always between 0 and 0.5; risk allele frequency can be anywhere from 0 to 1. Keep both — use risk allele frequency when you want to track the specific GWAS hit, and MAF when comparing distributions.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ NULL SNP SECTION -->
+<div class="section" id="null-snps">
+  <div class="sec-label">Step 03N · R</div>
+  <h2>Generate Null (Random) SNP Sets</h2>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> Build random background SNPs to serve as your null for all subsequent analyses. These null SNPs must be drawn from the frq.count files and must <strong>not include any variant that appears in the GWAS Catalog</strong> — not even variants from other traits. You will create two types of null sets: population-specific sets (Set 1) for within-population comparisons, and shared-position sets (Set 2) for pairwise F<sub>ST</sub>. <strong>No MAF filter is applied</strong> — sampling without a frequency cutoff gives an unbiased null distribution for comparison.</p></div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Null SNPs must exclude ALL GWAS Catalog variants.</strong> Before sampling, remove every genomic position (chromosome + coordinate) that appears anywhere in your processed GWAS Catalog table — regardless of trait, study, or whether the variant is on your focal chromosome. This ensures your null background is free of all known GWAS-associated signal.</p></div>
+
+  <div class="step">
+    <div class="step-n">N1</div>
+    <div class="step-body">
+      <div class="step-title">Set 1 — Population-specific random SNPs (for MAF histograms, θ<sub>W</sub>, and π)</div>
+      <p>Make one independent set for each super-population. No MAF filter is applied — sample from all biallelic positions with complete allele counts in that population.</p>
+      <ol style="margin:10px 0 10px 20px;line-height:2">
+        <li>For each super-population, load the frq.count file for your focal chromosome(s) and identify every biallelic position with complete allele counts.</li>
+        <li>Exclude any position whose chromosome and coordinate appear anywhere in your GWAS Catalog table.</li>
+        <li>Randomly sample up to 1,000 positions without replacement from the remaining pool. Save five separate sets (e.g., <code>null_AFR</code> through <code>null_SAS</code>). Set and report a random seed. If a pool has fewer than 1,000 eligible sites, use all of them and report the number.</li>
+      </ol>
+      <p>Use each population’s Set 1 for its random MAF histogram, θ<sub>W</sub>, and π. Do not combine the five sets for these within-population summaries.</p>
+      <div class="box tip"><span class="box-icon">💡</span><p><strong>No MAF filter.</strong> Do not apply a MAF &gt; 0.10 cutoff to the null set. Filtering the null but not the associated set would skew comparisons from the start. Sample freely and let the data show the actual frequency distribution of random background SNPs.</p></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-n">N2</div>
+    <div class="step-body">
+      <div class="step-title">Set 2 — Shared-position random SNPs (for pairwise F<sub>ST</sub>)</div>
+      <p>For each of the 10 population pairs, create a separate random set of positions that are present and have complete allele counts in <em>both</em> populations. Do not take the union of Set 1 samples or compare different positions between the two populations within a pair.</p>
+      <ol style="margin:10px 0 10px 20px;line-height:2">
+        <li>For each pair, find the intersection of eligible genomic positions: same chromosome and coordinate, complete allele counts in both populations, and not found anywhere in the GWAS Catalog.</li>
+        <li>Randomly sample up to 1,000 shared positions without replacement. Use that exact position list to calculate per-SNP F<sub>ST</sub> for both members of the pair. Save one Set 2 per pair and report its size.</li>
+      </ol>
+      <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Sample from the frq.count files, not a list of rsIDs.</strong> Most background positions do not have GWAS Catalog rsIDs. Exclude known GWAS-associated positions by chromosome and coordinate, not by rsID alone.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ STEP 4 -->
+<div class="section" id="step4">
+  <div class="sec-label">Step 04 · R</div>
+  <h2>Compute F<sub>ST</sub>, Watterson's θ, and Nucleotide Diversity (π)</h2>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Goal.</strong> Quantify population differentiation using pairwise F<sub>ST</sub> across all ten super-population pairs. Then compute two summaries of within-population diversity — Watterson's θ and nucleotide diversity (π) — for both associated and random SNP sets. Compare these statistics across populations and between variant types.</p></div>
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Use the null sets defined in the Null SNP section above.</strong> Use Set 1 (population-specific) for each population’s random θ<sub>W</sub> and π summaries, and Set 2 (shared-position) for each pair’s random-background F<sub>ST</sub> comparison. Do not independently sample loci for the two populations within an F<sub>ST</sub> pair.</p></div>
+
+  <h3>Pairwise F<sub>ST</sub></h3>
+  <p>F<sub>ST</sub> at a single biallelic site summarizes how much more different two populations are from each other than each is internally. Use the following estimator, where p<sub>1</sub> and p<sub>2</sub> are the ALT allele frequencies and n<sub>1</sub>, n<sub>2</sub> are the chromosome counts:</p>
+  <div class="formula">
+    p̄ = (p₁·n₁ + p₂·n₂) / (n₁ + n₂)<br>
+    numerator = (p₁ − p₂)² − p̄(1−p̄)·[1/(n₁−1) + 1/(n₂−1)]<br>
+    denominator = 2·p̄·(1−p̄)<br>
+    F<sub>ST</sub> = numerator / denominator
+  </div>
+
+  <p>There are 10 pairwise combinations of 5 populations — use <code>combn()</code> in R to generate them automatically. Compute per-SNP F<sub>ST</sub> for every pair, then summarize with distributions (boxplots or histograms) and mean F<sub>ST</sub> heatmaps.</p>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Negative F<sub>ST</sub> values.</strong> The estimator can return small negative values due to sampling noise when within-population variance exceeds between-population variance. True F<sub>ST</sub> is bounded between 0 and 1. Floor negative values at 0, report in your Methods that you did this, and note how much the mean F<sub>ST</sub> changes before versus after flooring.</p></div>
+
+  <h3>Watterson's θ (theta)</h3>
+  <p>Watterson's θ estimates the population-scaled mutation rate from the number of segregating sites. For a set of S segregating sites observed in a sample of n chromosomes:</p>
+  <div class="formula">
+    a<sub>n</sub> = 1 + 1/2 + 1/3 + … + 1/(n−1)   &nbsp;&nbsp; (harmonic number)<br>
+    θ<sub>W</sub> = S / a<sub>n</sub>
+  </div>
+  <p>θ<sub>W</sub> summarizes diversity in terms of how many variable sites you observe, normalized for sample size. A higher θ<sub>W</sub> means more polymorphic sites. Compute this separately for your associated SNP set and your random SNP set within each super-population. Because your SNP sets are pre-selected (not a random genomic window), interpret θ<sub>W</sub> as a relative measure comparing variant classes, not as an absolute population parameter.</p>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>S is just your count of SNPs in that set.</strong> Every site in your frq.count-matched set is by definition segregating (it has two alleles present). So S = number of sites in your set for that population. The tricky part is computing the harmonic number a<sub>n</sub> — you can do this in R with <code>sum(1/seq(1, n-1))</code> where n is <code>N_CHR</code> for that population.</p></div>
+
+  <h3>Nucleotide Diversity (π)</h3>
+  <p>Nucleotide diversity (π) is the average number of pairwise nucleotide differences per site between any two randomly chosen sequences. For a single biallelic site, using the alternate allele count (<strong>AC</strong>) and the total number of alleles (<strong>AN</strong>) directly from your frq.count data:</p>
+  <div class="formula">
+    π<sub>site</sub> = [AC × (AN − AC) + (AN − AC) × AC] / [AN × (AN − 1)]
+  </div>
+  <p>which simplifies to:</p>
+  <div class="formula">
+    π<sub>site</sub> = 2 × AC × (AN − AC) / [AN × (AN − 1)]
+  </div>
+  <p>This counts all discordant pairs across the AN chromosomes and normalizes by the total number of possible pairs AN(AN − 1). Average π<sub>site</sub> across all sites in your SNP set to get mean nucleotide diversity (π̄) for that set and population. This is directly computable from the AC and AN columns you already have from Step 3.</p>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>π vs 2pq.</strong> Using allele frequencies p = AC/AN and q = 1 − p, the formula above is equivalent to 2pq × AN/(AN−1). For large sample sizes (AN in the hundreds, as in 1000 Genomes) the correction factor AN/(AN−1) is very close to 1, so π ≈ 2pq. The true pairwise π is slightly preferred because it scales the count of discordant pairs by the exact number of possible pairs, rather than the approximation from random-mating expected heterozygosity. Both are sensitive to intermediate-frequency variants and both contrast naturally with θ<sub>W</sub>, which is sensitive to rare variants.</p></div>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Compute both θ<sub>W</sub> and π for associated and random SNPs in all five super-populations.</strong> Key comparisons to make: (1) Are associated variants more or less diverse than the random background within each population? (2) Do θ<sub>W</sub> and π tell the same story, or do they diverge — and what would that divergence mean given how each statistic is calculated? (3) Which super-population shows the highest nucleotide diversity for cancer-associated loci?</p></div>
+
+  <div class="box tip"><span class="box-icon">💡</span><p>θ<sub>W</sub> and π are related but not identical. θ<sub>W</sub> depends only on how <em>many</em> sites are variable, while π depends on how <em>common</em> each variant is. A SNP set dominated by rare variants will have a higher θ<sub>W</sub> relative to π; a set enriched for intermediate-frequency variants will have the reverse. The contrast between them is itself informative about the shape of the allele frequency spectrum — and connects directly to what you saw in Figures 1 and 2.</p></div>
+</div>
+
+<!-- ═══════════════════════════════════ STEP 5 / FIGURES -->
+<div class="section" id="step5">
+  <div class="sec-label">Step 05 · ggplot2</div>
+  <h2>Generate Your Required Figures</h2>
+
+  <p>Below are schematic mockups showing what each figure should look like and what it should communicate. The exact aesthetic, color choices, and axis formatting are up to you. Every figure must have a descriptive title, labeled axes, and the name of the person who produced it in the subtitle or caption. Use <code>ggsave()</code> to export PDFs at 300 dpi.</p>
+
+  <div class="fig-note"><strong>How to read the mockups:</strong> all plotted values and shapes are illustrative, not results or expected patterns. Use the required labels and layout as a guide, then plot your own data. In particular, describe what your data show without assuming a direction in advance.</div>
+
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Normalize MAF histograms to proportions.</strong> Divide each bin count by the number of SNPs in that group. State the denominator and report the number of SNPs retained for each population and variant set; unequal sample sizes can still affect how precisely the distributions are estimated.</p></div>
+</div>
+
+<!-- ═══════════════════════════════════ FIGURES -->
+<div class="section" id="figures">
+  <div class="sec-label">Required Figures</div>
+  <h2>Figure Gallery</h2>
+
+  <!-- FIG 1 -->
+    <h3>Figure 1 — MAF distribution of associated variants per super-population</h3>
+  <div class="assign">📋 Assigned to: _______________ (Group of 4: this person also makes Figure 2)</div>
+  <p>Show the distribution of minor allele frequencies for your cancer-associated SNPs, faceted by super-population. Bin MAF into 0.05-wide intervals from 0 to 0.5. Normalize counts to proportions within each population. Comment on whether the distributions are similar across populations or differ — particularly whether rare variants are more enriched in some populations than others.</p>
+  
+  <div class="fig-wrap">
+    <svg class="mock" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,system-ui,sans-serif">
+      <rect width="700" height="200" fill="white"/>
+      <!-- AFR panel — left margin shifted to x=28 to give y-axis label room -->
+      <rect x="28" y="10" width="114" height="130" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="85" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">AFR</text>
+      <rect x="37"  y="55"  width="10" height="75" fill="#2a9d8f" opacity=".85"/>
+      <rect x="50"  y="72"  width="10" height="58" fill="#2a9d8f" opacity=".85"/>
+      <rect x="63"  y="84"  width="10" height="46" fill="#2a9d8f" opacity=".85"/>
+      <rect x="76"  y="92"  width="10" height="38" fill="#2a9d8f" opacity=".85"/>
+      <rect x="89"  y="98"  width="10" height="32" fill="#2a9d8f" opacity=".85"/>
+      <rect x="102" y="103" width="10" height="27" fill="#2a9d8f" opacity=".85"/>
+      <rect x="115" y="107" width="10" height="23" fill="#2a9d8f" opacity=".85"/>
+      <rect x="128" y="110" width="10" height="20" fill="#2a9d8f" opacity=".85"/>
+      <line x1="37" y1="140" x2="138" y2="140" stroke="#dddbd5" stroke-width="1"/>
+      <text x="85"  y="153" text-anchor="middle" font-size="8" fill="#9a9890">MAF bin</text>
+      <!-- y-axis label — centred on plot, safely inside viewBox -->
+      <text x="14" y="75" text-anchor="middle" font-size="9" fill="#50504a" transform="rotate(-90,14,75)">Proportion</text>
+
+      <!-- AMR panel -->
+      <rect x="150" y="10" width="114" height="130" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="207" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">AMR</text>
+      <rect x="159" y="60"  width="10" height="70" fill="#e76f51" opacity=".85"/>
+      <rect x="172" y="75"  width="10" height="55" fill="#e76f51" opacity=".85"/>
+      <rect x="185" y="86"  width="10" height="44" fill="#e76f51" opacity=".85"/>
+      <rect x="198" y="94"  width="10" height="36" fill="#e76f51" opacity=".85"/>
+      <rect x="211" y="100" width="10" height="30" fill="#e76f51" opacity=".85"/>
+      <rect x="224" y="105" width="10" height="25" fill="#e76f51" opacity=".85"/>
+      <rect x="237" y="109" width="10" height="21" fill="#e76f51" opacity=".85"/>
+      <rect x="250" y="112" width="10" height="18" fill="#e76f51" opacity=".85"/>
+      <line x1="159" y1="140" x2="260" y2="140" stroke="#dddbd5" stroke-width="1"/>
+      <text x="207" y="153" text-anchor="middle" font-size="8" fill="#9a9890">MAF bin</text>
+
+      <!-- EAS panel -->
+      <rect x="272" y="10" width="114" height="130" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="329" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">EAS</text>
+      <rect x="281" y="50"  width="10" height="80" fill="#6d597a" opacity=".85"/>
+      <rect x="294" y="68"  width="10" height="62" fill="#6d597a" opacity=".85"/>
+      <rect x="307" y="80"  width="10" height="50" fill="#6d597a" opacity=".85"/>
+      <rect x="320" y="89"  width="10" height="41" fill="#6d597a" opacity=".85"/>
+      <rect x="333" y="96"  width="10" height="34" fill="#6d597a" opacity=".85"/>
+      <rect x="346" y="101" width="10" height="29" fill="#6d597a" opacity=".85"/>
+      <rect x="359" y="105" width="10" height="25" fill="#6d597a" opacity=".85"/>
+      <rect x="372" y="108" width="10" height="22" fill="#6d597a" opacity=".85"/>
+      <line x1="281" y1="140" x2="382" y2="140" stroke="#dddbd5" stroke-width="1"/>
+      <text x="329" y="153" text-anchor="middle" font-size="8" fill="#9a9890">MAF bin</text>
+
+      <!-- EUR panel -->
+      <rect x="394" y="10" width="114" height="130" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="451" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">EUR</text>
+      <rect x="403" y="68"  width="10" height="62" fill="#e9c46a" opacity=".9"/>
+      <rect x="416" y="78"  width="10" height="52" fill="#e9c46a" opacity=".9"/>
+      <rect x="429" y="86"  width="10" height="44" fill="#e9c46a" opacity=".9"/>
+      <rect x="442" y="93"  width="10" height="37" fill="#e9c46a" opacity=".9"/>
+      <rect x="455" y="99"  width="10" height="31" fill="#e9c46a" opacity=".9"/>
+      <rect x="468" y="104" width="10" height="26" fill="#e9c46a" opacity=".9"/>
+      <rect x="481" y="108" width="10" height="22" fill="#e9c46a" opacity=".9"/>
+      <rect x="494" y="111" width="10" height="19" fill="#e9c46a" opacity=".9"/>
+      <line x1="403" y1="140" x2="504" y2="140" stroke="#dddbd5" stroke-width="1"/>
+      <text x="451" y="153" text-anchor="middle" font-size="8" fill="#9a9890">MAF bin</text>
+
+      <!-- SAS panel -->
+      <rect x="516" y="10" width="114" height="130" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="573" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">SAS</text>
+      <rect x="525" y="62"  width="10" height="68" fill="#8ab17d" opacity=".85"/>
+      <rect x="538" y="77"  width="10" height="53" fill="#8ab17d" opacity=".85"/>
+      <rect x="551" y="88"  width="10" height="42" fill="#8ab17d" opacity=".85"/>
+      <rect x="564" y="96"  width="10" height="34" fill="#8ab17d" opacity=".85"/>
+      <rect x="577" y="102" width="10" height="28" fill="#8ab17d" opacity=".85"/>
+      <rect x="590" y="107" width="10" height="23" fill="#8ab17d" opacity=".85"/>
+      <rect x="603" y="111" width="10" height="19" fill="#8ab17d" opacity=".85"/>
+      <rect x="616" y="114" width="10" height="16" fill="#8ab17d" opacity=".85"/>
+      <line x1="525" y1="140" x2="626" y2="140" stroke="#dddbd5" stroke-width="1"/>
+      <text x="573" y="153" text-anchor="middle" font-size="8" fill="#9a9890">MAF bin</text>
+
+      <!-- x-axis shared label -->
+      <text x="363" y="170" text-anchor="middle" font-size="10" fill="#50504a">Minor Allele Frequency (0 → 0.5, 8 bins of 0.05)</text>
+      <text x="363" y="188" text-anchor="middle" font-size="9" fill="#9a9890" font-style="italic">Each panel normalized to proportions. Left-skew = excess of rare variants.</text>
+    </svg>
+    <p class="fig-caption"><strong>Figure 1</strong> — MAF histograms for cancer-associated SNPs across the five super-populations. Use 0.05-wide bins from 0 to 0.5 and normalize counts within each population to proportions. The drawing is schematic; use ten bins in your plot.</p>
+  </div>
+
+  <h3>Figure 2 — MAF comparison: associated vs. random SNPs</h3>
+  <div class="assign">📋 Assigned to: _______________ (Group of 4: same person as Figure 1)</div>
+  <p>Show overlaid histograms of MAF for cancer-associated SNPs and that population’s random SNP set, with one panel per super-population. Use semi-transparent fills (not stacked bars) and normalize each histogram within its population and variant set. Because the null set has no MAF filter, the full frequency spectrum of background variants is visible alongside the associated SNP distribution.</p>
+  <div class="box tip"><span class="box-icon">💡</span><p>Because neither the associated nor the null set has a MAF filter, both distributions show the full frequency spectrum. Look for differences in shape — does one set skew toward higher or lower frequencies? This unfiltered comparison reveals the true distribution of background SNPs.</p></div>
+  <div class="fig-wrap">
+    <svg class="mock" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlaid MAF histograms for cancer-associated SNPs and population-specific random common SNPs in five super-populations. Random SNPs are excluded below MAF 0.10 by design.">
+      <defs>
+        <g id="maf-panel">
+          <rect width="126" height="142" fill="#f7f6f2" stroke="#dddbd5"/>
+          <line x1="14" y1="116" x2="116" y2="116" stroke="#777"/>
+          <line x1="14" y1="42" x2="14" y2="116" stroke="#777"/>
+          <rect x="14" y="42" width="20.4" height="74" fill="#fce5e2"/>
+          <rect x="15" y="92" width="10" height="24" fill="#D7263D" opacity=".65"/>
+          <rect x="25" y="82" width="10" height="34" fill="#D7263D" opacity=".65"/>
+          <rect x="35" y="68" width="10" height="48" fill="#D7263D" opacity=".65"/><rect x="35" y="101" width="10" height="15" fill="#3A86C8" opacity=".72"/>
+          <rect x="45" y="61" width="10" height="55" fill="#D7263D" opacity=".65"/><rect x="45" y="88" width="10" height="28" fill="#3A86C8" opacity=".72"/>
+          <rect x="55" y="66" width="10" height="50" fill="#D7263D" opacity=".65"/><rect x="55" y="80" width="10" height="36" fill="#3A86C8" opacity=".72"/>
+          <rect x="65" y="75" width="10" height="41" fill="#D7263D" opacity=".65"/><rect x="65" y="83" width="10" height="33" fill="#3A86C8" opacity=".72"/>
+          <rect x="75" y="83" width="10" height="33" fill="#D7263D" opacity=".65"/><rect x="75" y="91" width="10" height="25" fill="#3A86C8" opacity=".72"/>
+          <rect x="85" y="91" width="10" height="25" fill="#D7263D" opacity=".65"/><rect x="85" y="98" width="10" height="18" fill="#3A86C8" opacity=".72"/>
+          <rect x="95" y="99" width="10" height="17" fill="#D7263D" opacity=".65"/><rect x="95" y="103" width="10" height="13" fill="#3A86C8" opacity=".72"/>
+          <rect x="105" y="105" width="10" height="11" fill="#D7263D" opacity=".65"/><rect x="105" y="108" width="10" height="8" fill="#3A86C8" opacity=".72"/>
+          <text x="14" y="130" font-size="7">0</text><text x="34" y="130" font-size="7">.1</text><text x="54" y="130" font-size="7">.2</text><text x="74" y="130" font-size="7">.3</text><text x="94" y="130" font-size="7">.4</text><text x="112" y="130" font-size="7">.5</text>
+        </g>
+      </defs>
+      <rect width="760" height="250" fill="white"/>
+      <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1916">Overlaid MAF histograms by super-population</text>
+      <text x="380" y="40" text-anchor="middle" font-size="10" fill="#6b685f">Illustrative shapes only; shaded region is excluded for random SNPs</text>
+      <g transform="translate(45,56)"><use href="#maf-panel"/><text x="63" y="15" text-anchor="middle" font-size="10" font-weight="600">AFR</text></g>
+      <g transform="translate(180,56)"><use href="#maf-panel"/><text x="63" y="15" text-anchor="middle" font-size="10" font-weight="600">AMR</text></g>
+      <g transform="translate(315,56)"><use href="#maf-panel"/><text x="63" y="15" text-anchor="middle" font-size="10" font-weight="600">EAS</text></g>
+      <g transform="translate(450,56)"><use href="#maf-panel"/><text x="63" y="15" text-anchor="middle" font-size="10" font-weight="600">EUR</text></g>
+      <g transform="translate(585,56)"><use href="#maf-panel"/><text x="63" y="15" text-anchor="middle" font-size="10" font-weight="600">SAS</text></g>
+      <text x="380" y="210" text-anchor="middle" font-size="10" fill="#50504a">Minor allele frequency (MAF)</text>
+      <rect x="272" y="226" width="11" height="9" fill="#D7263D"/><text x="289" y="234" font-size="9" fill="#50504a">Associated SNPs</text>
+      <rect x="390" y="226" width="11" height="9" fill="#3A86C8"/><text x="407" y="234" font-size="9" fill="#50504a">Population-specific random SNPs</text>
+    </svg>
+    <p class="fig-caption"><strong>Figure 2</strong> — Overlaid, non-stacked MAF histograms for associated SNPs and each population’s Set 1 random SNPs. The null set is drawn without a MAF filter, showing the full background frequency spectrum.</p>
+  </div>
+
+  <h3>Figure 3 — Watterson’s θ<sub>W</sub> and nucleotide diversity (π)</h3>
+  <div class="assign">📋 Assigned to: _______________ (required for all groups)</div>
+  <p>Show θ<sub>W</sub> and mean per-site π for associated and Set 1 random SNPs in each super-population. Use two side-by-side panels with grouped bars (associated and random within each population). Match the number of sites for θ<sub>W</sub> comparisons, or report a clearly defined per-site value. Include site counts in the caption. The example values below are schematic, not expected results.</p>
+  <div class="fig-wrap">
+    <svg class="mock" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic two-panel grouped bar chart comparing Watterson's theta and nucleotide diversity for associated and random SNPs across five populations. Values are illustrative only.">
+      <rect width="760" height="300" fill="white"/>
+      <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1916">Within-population diversity by SNP set</text>
+      <text x="380" y="38" text-anchor="middle" font-size="10" fill="#6b685f">Schematic layout — plot your observed estimates and show site counts</text>
+      <rect x="18" y="50" width="350" height="190" fill="#f7f6f2" stroke="#dddbd5"/>
+      <rect x="392" y="50" width="350" height="190" fill="#f7f6f2" stroke="#dddbd5"/>
+      <text x="193" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1916">A. Watterson’s θW</text>
+      <text x="567" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1916">B. Mean per-site π</text>
+      <line x1="58" y1="88" x2="58" y2="210" stroke="#50504a"/><line x1="58" y1="210" x2="350" y2="210" stroke="#50504a"/>
+      <line x1="432" y1="88" x2="432" y2="210" stroke="#50504a"/><line x1="432" y1="210" x2="724" y2="210" stroke="#50504a"/>
+      <text x="30" y="151" text-anchor="middle" font-size="9" fill="#50504a" transform="rotate(-90 30 151)">θW (show units/scale)</text>
+      <text x="404" y="151" text-anchor="middle" font-size="9" fill="#50504a" transform="rotate(-90 404 151)">π per site</text>
+      <g fill="#D7263D" opacity=".8"><rect x="73" y="135" width="12" height="75"/><rect x="128" y="150" width="12" height="60"/><rect x="183" y="142" width="12" height="68"/><rect x="238" y="158" width="12" height="52"/><rect x="293" y="146" width="12" height="64"/></g>
+      <g fill="#3A86C8" opacity=".75"><rect x="87" y="123" width="12" height="87"/><rect x="142" y="139" width="12" height="71"/><rect x="197" y="131" width="12" height="79"/><rect x="252" y="148" width="12" height="62"/><rect x="307" y="135" width="12" height="75"/></g>
+      <g fill="#D7263D" opacity=".8"><rect x="447" y="127" width="12" height="83"/><rect x="502" y="145" width="12" height="65"/><rect x="557" y="139" width="12" height="71"/><rect x="612" y="151" width="12" height="59"/><rect x="667" y="133" width="12" height="77"/></g>
+      <g fill="#3A86C8" opacity=".75"><rect x="461" y="145" width="12" height="65"/><rect x="516" y="158" width="12" height="52"/><rect x="571" y="149" width="12" height="61"/><rect x="626" y="166" width="12" height="44"/><rect x="681" y="151" width="12" height="59"/></g>
+      <g font-size="8" text-anchor="middle" fill="#50504a"><text x="86" y="224">AFR</text><text x="141" y="224">AMR</text><text x="196" y="224">EAS</text><text x="251" y="224">EUR</text><text x="306" y="224">SAS</text><text x="460" y="224">AFR</text><text x="515" y="224">AMR</text><text x="570" y="224">EAS</text><text x="625" y="224">EUR</text><text x="680" y="224">SAS</text></g>
+      <rect x="278" y="257" width="12" height="10" fill="#D7263D"/><text x="296" y="266" font-size="9" fill="#50504a">Associated</text>
+      <rect x="380" y="257" width="12" height="10" fill="#3A86C8"/><text x="398" y="266" font-size="9" fill="#50504a">Random (Set 1)</text>
+      <text x="380" y="286" text-anchor="middle" font-size="9" fill="#777">Illustrative values only; use a suitable scale for each panel.</text>
+    </svg>
+    <p class="fig-caption"><strong>Figure 3</strong> — Panel A: θ<sub>W</sub> for associated and Set 1 random SNPs. Panel B: mean per-site π for those sets. Values are illustrative. Report site counts and match site counts for θ<sub>W</sub> comparisons.</p>
+  </div>
+
+  <h3>Figure 4 — F<sub>ST</sub> of associated variants (boxplot + mean heatmap)</h3>
+  <div class="assign">📋 Assigned to: _______________ </div>
+  <p>Compute pairwise F<sub>ST</sub> for all 10 population pairs across your associated SNPs. Show the distribution of per-SNP F<sub>ST</sub> values as boxplots (one box per pair) and summarize mean F<sub>ST</sub> as a symmetric heatmap. Comment on which pairs are most and least differentiated and whether any pattern reflects known demographic history.</p>
+  
+  <div class="fig-wrap">
+    <svg class="mock" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,system-ui,sans-serif">
+      <rect width="820" height="360" fill="white"/>
+
+      <!-- ── LEFT PANEL: horizontal boxplot, all 10 pairs ─────────────── -->
+      <!-- panel border -->
+      <rect x="4" y="4" width="400" height="348" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="204" y="18" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">Boxplot: per-SNP F<tspan baseline-shift="sub" font-size="8">ST</tspan> per population pair</text>
+
+      <!-- axis: vertical line at x=96, horizontal at y=330 -->
+      <line x1="96" y1="26" x2="96" y2="330" stroke="#50504a" stroke-width="1.5"/>
+      <line x1="96" y1="330" x2="390" y2="330" stroke="#50504a" stroke-width="1.5"/>
+
+      <!-- x-axis ticks and labels -->
+      <line x1="96"  y1="330" x2="96"  y2="336" stroke="#50504a" stroke-width="1"/>
+      <text x="96"  y="344" text-anchor="middle" font-size="8" fill="#9a9890">0</text>
+      <line x1="183" y1="330" x2="183" y2="336" stroke="#50504a" stroke-width="1"/>
+      <text x="183" y="344" text-anchor="middle" font-size="8" fill="#9a9890">0.10</text>
+      <line x1="270" y1="330" x2="270" y2="336" stroke="#50504a" stroke-width="1"/>
+      <text x="270" y="344" text-anchor="middle" font-size="8" fill="#9a9890">0.20</text>
+      <line x1="357" y1="330" x2="357" y2="336" stroke="#50504a" stroke-width="1"/>
+      <text x="357" y="344" text-anchor="middle" font-size="8" fill="#9a9890">0.30</text>
+      <!-- gridlines -->
+      <line x1="183" y1="26" x2="183" y2="330" stroke="#e8e6e0" stroke-width="1"/>
+      <line x1="270" y1="26" x2="270" y2="330" stroke="#e8e6e0" stroke-width="1"/>
+      <line x1="357" y1="26" x2="357" y2="330" stroke="#e8e6e0" stroke-width="1"/>
+
+      <!-- x-axis title -->
+      <text x="243" y="356" text-anchor="middle" font-size="9" fill="#50504a">F<tspan baseline-shift="sub" font-size="7">ST</tspan></text>
+      <!-- y-axis title rotated -->
+      <text x="10" y="180" text-anchor="middle" font-size="9" fill="#50504a" transform="rotate(-90 10 180)">Population pair</text>
+
+      <!-- scale: xmax=0.35, plot width = 390-96 = 294px → 1 unit = 294/0.35 = 840px
+           so 0.01 = 8.4px, med values in px from x=96 -->
+      <!-- pairs: med, iqr-half, whisker-half (all in FST units) -->
+      <!-- AFR-EAS  med=0.26 q1=0.22 q3=0.30 wl=0.16 wr=0.36→clamp0.35 -->
+      <!-- AFR-EUR  med=0.22 -->
+      <!-- AFR-AMR  med=0.21 -->
+      <!-- AFR-SAS  med=0.20 -->
+      <!-- AMR-EAS  med=0.18 -->
+      <!-- AMR-EUR  med=0.14 -->
+      <!-- AMR-SAS  med=0.16 -->
+      <!-- EAS-EUR  med=0.15 -->
+      <!-- EAS-SAS  med=0.17 -->
+      <!-- EUR-SAS  med=0.11 -->
+
+      <!-- helper: x(v) = 96 + v/0.35*294 = 96 + v*840 -->
+      <!-- row spacing: 10 rows in 26..330 = 304px → 30.4px per row, cy = 26 + i*30.4 + 15 -->
+
+      <!-- row 0: AFR-EAS  cy=41  med=218 q1=281 q3=348→357 wl=230 wr=390 -->
+      <text x="92" y="45" text-anchor="end" font-size="8.5" fill="#50504a">AFR-EAS</text>
+      <line x1="131" y1="41" x2="184" y2="41" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="184" y="35" width="64" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="218" y1="35" x2="218" y2="47" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="248" y1="41" x2="294" y2="41" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 1: AFR-EUR  cy=71  med=0.22 -->
+      <text x="92" y="75" text-anchor="end" font-size="8.5" fill="#50504a">AFR-EUR</text>
+      <line x1="143" y1="71" x2="192" y2="71" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="192" y="65" width="54" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="211" y1="65" x2="211" y2="77" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="246" y1="71" x2="285" y2="71" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 2: AFR-AMR  cy=101  med=0.21 -->
+      <text x="92" y="105" text-anchor="end" font-size="8.5" fill="#50504a">AFR-AMR</text>
+      <line x1="147" y1="101" x2="193" y2="101" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="193" y="95" width="50" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="208" y1="95" x2="208" y2="107" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="243" y1="101" x2="278" y2="101" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 3: AFR-SAS  cy=131  med=0.20 -->
+      <text x="92" y="135" text-anchor="end" font-size="8.5" fill="#50504a">AFR-SAS</text>
+      <line x1="150" y1="131" x2="193" y2="131" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="193" y="125" width="48" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="204" y1="125" x2="204" y2="137" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="241" y1="131" x2="272" y2="131" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 4: AMR-EAS  cy=161  med=0.18 -->
+      <text x="92" y="165" text-anchor="end" font-size="8.5" fill="#50504a">AMR-EAS</text>
+      <line x1="156" y1="161" x2="196" y2="161" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="196" y="155" width="44" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="200" y1="155" x2="200" y2="167" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="240" y1="161" x2="262" y2="161" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 5: AMR-EUR  cy=191  med=0.14 -->
+      <text x="92" y="195" text-anchor="end" font-size="8.5" fill="#50504a">AMR-EUR</text>
+      <line x1="165" y1="191" x2="196" y2="191" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="196" y="185" width="38" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="193" y1="185" x2="193" y2="197" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="234" y1="191" x2="252" y2="191" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 6: AMR-SAS  cy=221  med=0.16 -->
+      <text x="92" y="225" text-anchor="end" font-size="8.5" fill="#50504a">AMR-SAS</text>
+      <line x1="161" y1="221" x2="196" y2="221" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="196" y="215" width="40" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="196" y1="215" x2="196" y2="227" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="236" y1="221" x2="257" y2="221" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 7: EAS-EUR  cy=251  med=0.15 -->
+      <text x="92" y="255" text-anchor="end" font-size="8.5" fill="#50504a">EAS-EUR</text>
+      <line x1="163" y1="251" x2="195" y2="251" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="195" y="245" width="38" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="194" y1="245" x2="194" y2="257" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="233" y1="251" x2="253" y2="251" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 8: EAS-SAS  cy=281  med=0.17 -->
+      <text x="92" y="285" text-anchor="end" font-size="8.5" fill="#50504a">EAS-SAS</text>
+      <line x1="159" y1="281" x2="196" y2="281" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="196" y="275" width="40" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="199" y1="275" x2="199" y2="287" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="236" y1="281" x2="258" y2="281" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- row 9: EUR-SAS  cy=311  med=0.11 -->
+      <text x="92" y="315" text-anchor="end" font-size="8.5" fill="#50504a">EUR-SAS</text>
+      <line x1="170" y1="311" x2="192" y2="311" stroke="#1a6b65" stroke-width="1"/>
+      <rect x="192" y="305" width="32" height="12" fill="#edf5f4" stroke="#1a6b65" stroke-width="1.5"/>
+      <line x1="188" y1="305" x2="188" y2="317" stroke="#1a6b65" stroke-width="2"/>
+      <line x1="224" y1="311" x2="240" y2="311" stroke="#1a6b65" stroke-width="1"/>
+
+      <!-- ── RIGHT PANEL: heatmap ──────────────────────────────────────── -->
+      <rect x="416" y="4" width="400" height="348" fill="#f7f6f2" stroke="#dddbd5" stroke-width="1"/>
+      <text x="616" y="18" text-anchor="middle" font-size="10" font-weight="600" fill="#1a1916">Mean F<tspan baseline-shift="sub" font-size="8">ST</tspan> heatmap (symmetric)</text>
+
+      <!-- col headers -->
+      <text x="490" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">AFR</text>
+      <text x="542" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">AMR</text>
+      <text x="594" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">EAS</text>
+      <text x="646" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">EUR</text>
+      <text x="698" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">SAS</text>
+      <!-- row headers -->
+      <text x="460" y="69"  text-anchor="end" font-size="9" font-weight="600" fill="#1a1916">AFR</text>
+      <text x="460" y="121" text-anchor="end" font-size="9" font-weight="600" fill="#1a1916">AMR</text>
+      <text x="460" y="173" text-anchor="end" font-size="9" font-weight="600" fill="#1a1916">EAS</text>
+      <text x="460" y="225" text-anchor="end" font-size="9" font-weight="600" fill="#1a1916">EUR</text>
+      <text x="460" y="277" text-anchor="end" font-size="9" font-weight="600" fill="#1a1916">SAS</text>
+
+      <!-- row AFR -->
+      <rect x="464" y="46" width="52" height="46" fill="#d4d4d4"/>
+      <rect x="516" y="46" width="52" height="46" fill="#2a9d8f" opacity=".50"/>
+      <text x="542" y="73" text-anchor="middle" font-size="9" fill="#1a1916">0.22</text>
+      <rect x="568" y="46" width="52" height="46" fill="#2a9d8f" opacity=".65"/>
+      <text x="594" y="73" text-anchor="middle" font-size="9" fill="#1a1916">0.28</text>
+      <rect x="620" y="46" width="52" height="46" fill="#2a9d8f" opacity=".55"/>
+      <text x="646" y="73" text-anchor="middle" font-size="9" fill="#1a1916">0.24</text>
+      <rect x="672" y="46" width="52" height="46" fill="#2a9d8f" opacity=".52"/>
+      <text x="698" y="73" text-anchor="middle" font-size="9" fill="#1a1916">0.23</text>
+
+      <!-- row AMR -->
+      <rect x="464" y="98" width="52" height="46" fill="#2a9d8f" opacity=".50"/>
+      <text x="490" y="125" text-anchor="middle" font-size="9" fill="#1a1916">0.22</text>
+      <rect x="516" y="98" width="52" height="46" fill="#d4d4d4"/>
+      <rect x="568" y="98" width="52" height="46" fill="#2a9d8f" opacity=".45"/>
+      <text x="594" y="125" text-anchor="middle" font-size="9" fill="#1a1916">0.19</text>
+      <rect x="620" y="98" width="52" height="46" fill="#2a9d8f" opacity=".38"/>
+      <text x="646" y="125" text-anchor="middle" font-size="9" fill="#1a1916">0.15</text>
+      <rect x="672" y="98" width="52" height="46" fill="#2a9d8f" opacity=".42"/>
+      <text x="698" y="125" text-anchor="middle" font-size="9" fill="#1a1916">0.17</text>
+
+      <!-- row EAS -->
+      <rect x="464" y="150" width="52" height="46" fill="#2a9d8f" opacity=".65"/>
+      <text x="490" y="177" text-anchor="middle" font-size="9" fill="#1a1916">0.28</text>
+      <rect x="516" y="150" width="52" height="46" fill="#2a9d8f" opacity=".45"/>
+      <text x="542" y="177" text-anchor="middle" font-size="9" fill="#1a1916">0.19</text>
+      <rect x="568" y="150" width="52" height="46" fill="#d4d4d4"/>
+      <rect x="620" y="150" width="52" height="46" fill="#2a9d8f" opacity=".40"/>
+      <text x="646" y="177" text-anchor="middle" font-size="9" fill="#1a1916">0.16</text>
+      <rect x="672" y="150" width="52" height="46" fill="#2a9d8f" opacity=".44"/>
+      <text x="698" y="177" text-anchor="middle" font-size="9" fill="#1a1916">0.18</text>
+
+      <!-- row EUR -->
+      <rect x="464" y="202" width="52" height="46" fill="#2a9d8f" opacity=".55"/>
+      <text x="490" y="229" text-anchor="middle" font-size="9" fill="#1a1916">0.24</text>
+      <rect x="516" y="202" width="52" height="46" fill="#2a9d8f" opacity=".38"/>
+      <text x="542" y="229" text-anchor="middle" font-size="9" fill="#1a1916">0.15</text>
+      <rect x="568" y="202" width="52" height="46" fill="#2a9d8f" opacity=".40"/>
+      <text x="594" y="229" text-anchor="middle" font-size="9" fill="#1a1916">0.16</text>
+      <rect x="620" y="202" width="52" height="46" fill="#d4d4d4"/>
+      <rect x="672" y="202" width="52" height="46" fill="#2a9d8f" opacity=".30"/>
+      <text x="698" y="229" text-anchor="middle" font-size="9" fill="#1a1916">0.12</text>
+
+      <!-- row SAS -->
+      <rect x="464" y="254" width="52" height="46" fill="#2a9d8f" opacity=".52"/>
+      <text x="490" y="281" text-anchor="middle" font-size="9" fill="#1a1916">0.23</text>
+      <rect x="516" y="254" width="52" height="46" fill="#2a9d8f" opacity=".42"/>
+      <text x="542" y="281" text-anchor="middle" font-size="9" fill="#1a1916">0.17</text>
+      <rect x="568" y="254" width="52" height="46" fill="#2a9d8f" opacity=".44"/>
+      <text x="594" y="281" text-anchor="middle" font-size="9" fill="#1a1916">0.18</text>
+      <rect x="620" y="254" width="52" height="46" fill="#2a9d8f" opacity=".30"/>
+      <text x="646" y="281" text-anchor="middle" font-size="9" fill="#1a1916">0.12</text>
+      <rect x="672" y="254" width="52" height="46" fill="#d4d4d4"/>
+
+      <text x="616" y="322" text-anchor="middle" font-size="9" fill="#9a9890" font-style="italic">Darker = higher F<tspan baseline-shift="sub" font-size="7">ST</tspan> · grey diagonal = self-comparison (undefined)</text>
+    </svg>
+    <p class="fig-caption"><strong>Figure 4</strong> — Left: horizontal boxplot of per-SNP F<sub>ST</sub> distributions for all ten pairwise population comparisons (population pair labels on y-axis, F<sub>ST</sub> on x-axis). Right: symmetric mean F<sub>ST</sub> heatmap. Values are illustrative — yours will differ.</p>
+  </div>
+
+  <h3>Figure 5 — F<sub>ST</sub> of associated vs. random SNPs, faceted by population pair</h3>
+  <div class="assign">📋 Assigned to: _______________ </div>
+  <p>Overlay histograms of the per-SNP F<sub>ST</sub> values for associated and random SNPs for each population pair, using semi-transparent fills rather than stacked bars. Use one panel per pair (all 10). For the random set, use the pair-specific shared positions from Step 3c and report the number of SNPs in each set; interpret the random distribution as the unfiltered null background.</p>
+  
+  <div class="fig-wrap">
+    <svg class="mock" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,system-ui,sans-serif">
+      <rect width="700" height="200" fill="white"/>
+      <text x="350" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1916">FST Distributions: Associated vs Random SNPs by Population Pair</text>
+      <text x="350" y="32" text-anchor="middle" font-size="11" fill="#9a9890">[Your Name] — faceted · 10 panels total</text>
+      <!-- show 4 example panels -->
+      <!-- AFR-EAS -->
+      <rect x="10" y="40" width="155" height="110" fill="#f7f6f2" stroke="#dddbd5"/>
+      <text x="87" y="55" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">AFR-EAS</text>
+      <!-- random: spike near 0, long tail -->
+      <rect x="20" y="90" width="6" height="48" fill="#3A86C8" opacity=".55"/>
+      <rect x="28" y="105" width="6" height="33" fill="#3A86C8" opacity=".55"/>
+      <rect x="36" y="113" width="6" height="25" fill="#3A86C8" opacity=".55"/>
+      <rect x="44" y="120" width="6" height="18" fill="#3A86C8" opacity=".55"/>
+      <rect x="52" y="126" width="6" height="12" fill="#3A86C8" opacity=".55"/>
+      <rect x="60" y="130" width="6" height="8" fill="#3A86C8" opacity=".55"/>
+      <rect x="68" y="133" width="6" height="5" fill="#3A86C8" opacity=".55"/>
+      <!-- assoc: lower first bin, shifted right -->
+      <rect x="24" y="105" width="6" height="33" fill="#D7263D" opacity=".6"/>
+      <rect x="32" y="100" width="6" height="38" fill="#D7263D" opacity=".6"/>
+      <rect x="40" y="108" width="6" height="30" fill="#D7263D" opacity=".6"/>
+      <rect x="48" y="115" width="6" height="23" fill="#D7263D" opacity=".6"/>
+      <rect x="56" y="120" width="6" height="18" fill="#D7263D" opacity=".6"/>
+      <rect x="64" y="126" width="6" height="12" fill="#D7263D" opacity=".6"/>
+      <rect x="72" y="130" width="6" height="8" fill="#D7263D" opacity=".6"/>
+      <line x1="20" y1="138" x2="155" y2="138" stroke="#dddbd5"/>
+      <text x="87" y="148" text-anchor="middle" font-size="8" fill="#9a9890">FST</text>
+
+      <!-- AMR-EUR -->
+      <rect x="175" y="40" width="155" height="110" fill="#f7f6f2" stroke="#dddbd5"/>
+      <text x="252" y="55" text-anchor="middle" font-size="9" font-weight="600" fill="#1a1916">AMR-EUR</text>
+      <rect x="185" y="78" width="6" height="60" fill="#3A86C8" opacity=".55"/>
+      <rect x="193" y="97" width="6" height="41" fill="#3A86C8" opacity=".55"/>
+      <rect x="201" y="110" width="6" height="28" fill="#3A86C8" opacity=".55"/>
+      <rect x="209" y="120" width="6" height="18" fill="#3A86C8" opacity=".55"/>
+      <rect x="217" y="127" width="6" height="11" fill="#3A86C8" opacity=".55"/>
+      <rect x="225" y="131" width="6" height="7" fill="#3A86C8" opacity=".55"/>
+      <rect x="189" y="100" width="6" height="38" fill="#D7263D" opacity=".6"/>
+      <rect x="197" y="94" width="6" height="44" fill="#D7263D" opacity=".6"/>
+      <rect x="205" y="103" width="6" height="35" fill="#D7263D" opacity=".6"/>
+      <rect x="213" y="111" width="6" height="27" fill="#D7263D" opacity=".6"/>
+      <rect x="221" y="119" width="6" height="19" fill="#D7263D" opacity=".6"/>
+      <rect x="229" y="125" width="6" height="13" fill="#D7263D" opacity=".6"/>
+      <line x1="185" y1="138" x2="320" y2="138" stroke="#dddbd5"/>
+      <text x="252" y="148" text-anchor="middle" font-size="8" fill="#9a9890">FST</text>
+
+      <!-- ellipsis panels -->
+      <rect x="340" y="40" width="155" height="110" fill="#f7f6f2" stroke="#dddbd5" stroke-dasharray="4 2"/>
+      <text x="417" y="100" text-anchor="middle" font-size="12" fill="#9a9890">···</text>
+      <text x="417" y="115" text-anchor="middle" font-size="9" fill="#9a9890">8 more pairs</text>
+
+      <rect x="505" y="40" width="155" height="110" fill="#f7f6f2" stroke="#dddbd5"/>
+      <!-- legend here -->
+      <rect x="520" y="70" width="10" height="10" fill="#D7263D" opacity=".75"/>
+      <text x="534" y="80" font-size="10" fill="#50504a">Associated (GWAS)</text>
+      <rect x="520" y="90" width="10" height="10" fill="#3A86C8" opacity=".65"/>
+      <text x="534" y="100" font-size="10" fill="#50504a">Random (Null)</text>
+      <text x="582" y="130" text-anchor="middle" font-size="9" fill="#9a9890" font-style="italic">10 facets total</text>
+
+      <text x="350" y="172" text-anchor="middle" font-size="10" fill="#9a9890" font-style="italic">Key question: do associated SNPs show higher or lower FST than the genomic background?</text>
+      <text x="350" y="186" text-anchor="middle" font-size="10" fill="#9a9890" font-style="italic">x-axis: FST (0 to 1)  ·  y-axis: count of SNPs</text>
+    </svg>
+    <p class="fig-caption"><strong>Figure 5</strong> — Overlaid, non-stacked histograms of per-SNP F<sub>ST</sub> for associated and pair-specific random common SNPs. All 10 pairwise facets should appear in your final figure.</p>
+  </div>
+
+
+
+
+<div class="section" id="writeup">
+  <div class="sec-label">Write-up · Paper Sections</div>
+  <h2>Paper Write-up Guide</h2>
+  <p>Each section of the paper is worth <strong>20 points</strong> and is written individually or in pairs. Groups of 4 have four 20-pt writing sections (Abstract, Introduction, Discussion, Limitations). Groups of 5 have a fifth section — <strong>Future Directions</strong> — so that every member has a section to own.</p>
+
+  <h3>Abstract</h3>
+  <div class="assign">📋 Group of 4: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; Groups of 5: same</div>
+  <p>150–200 words. Include: cancer type studied, main goals, data sources (GWAS Catalog, 1000 Genomes), key results (allele frequency patterns, F<sub>ST</sub>, θ<sub>W</sub>, π), and main conclusion.</p>
+
+  <h3>Introduction</h3>
+  <div class="assign">📋 Group of 4: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; Groups of 5: same</div>
+  <p>Introduce the biological and population genetics background. At a minimum address: What is the cancer and why is it important? What age groups and populations does it affect? What has GWAS found so far, and in which populations? What do we have left to learn? Why might allele frequencies differ across populations? End with 3–4 sentences describing what you did: <em>"In this study, we use XXX data and show XXX."</em></p>
+
+  <h3>Methods</h3>
+  <div class="assign">📋 All members contribute — 8 pts each</div>
+  <p>Describe how you processed the data: GWAS Catalog filtering, coordinate mapping, allele frequency computation, F<sub>ST</sub> calculation, θ<sub>W</sub> and π computation, random SNP sampling, and figure generation. Be specific about tools (R, Python, vcftools) and parameter choices.</p>
+
+  <h3>Results</h3>
+  <div class="assign">📋 Each person writes up their own figure — 10 pts per figure</div>
+  <p>Present your figures in order (Figures 1–5). For each figure, describe what is shown, report key values, and comment on patterns. Do not interpret — save interpretation for Discussion.</p>
+
+  <h3>Discussion</h3>
+  <div class="assign">📋 Group of 4: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; Groups of 5: same</div>
+  <p>Interpret your results in biological context. Address: Are associated variants more common in GWAS discovery populations? Do F<sub>ST</sub> patterns suggest local adaptation or drift? What do θ<sub>W</sub> and π tell you about the frequency spectrum of cancer-associated loci? Are allele frequency differences biologically or clinically meaningful? End by summarizing key findings in 2–3 sentences.</p>
+
+  <h3>Limitations</h3>
+  <div class="assign">📋 Group of 4: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; Groups of 5: same</div>
+  <p>Discuss limitations of the project. At a minimum address:</p>
+  <ul>
+    <li>GWAS ancestry bias — most GWAS studies are conducted in European-ancestry populations; how might this affect your results?</li>
+    <li>Limited SNPs or cancer subtypes — are your GWAS hits comprehensive, or is the catalog sparse for your cancer type?</li>
+    <li>Population sampling limitations — the 1000 Genomes super-populations are broad; what within-population heterogeneity might be masked?</li>
+  </ul>
+
+  <div class="box tip"><span class="box-icon">💡</span><p>A strong Limitations section identifies the assumptions in your methods and explains how they may have affected your results. </p></div>
+</div>
+
+  <h3 id="future-directions">Future Directions <span style="font-size:13px;font-weight:400;color:var(--red);margin-left:8px;">Groups of 5 only — 20 pts</span></h3>
+  <div class="assign" style="background:color-mix(in srgb,var(--red) 8%,transparent);">📋 Groups of 5: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; <strong>Groups of 4: not required</strong></div>
+  <p>Propose concrete next steps that would extend or improve this project. At a minimum address:</p>
+  <ul>
+    <li><strong>Additional populations.</strong> Are there any populations that might improve GWAS power and generalizability? What about splitting 1000 Genomes by sub-populations, might this change your results?</li>
+    <li><strong>Additional cancer types or subtypes.</strong> Would your findings likely generalize to related cancers or subtypes? What would you predict and why?</li>
+    <li><strong>Functional follow-up.</strong> For loci showing high F<sub>ST</sub> or unusual allele frequency patterns, what statistical tests or functional experiments could validate the signal and the phenotype, if it could be measured?</li>
+    <li><strong>Analytical extensions.</strong> What additional statistics or methods — maybe something with haplotype homozygosity (EHH or iHS), selection scans, or polygenic risk score (PRS) portability analysis — would help you distinguish selection from drift or GWAS ascertainment bias?</li>
+    <li><strong>Clinical implications.</strong> If risk alleles differ substantially in frequency across populations, what does this imply for the portability of polygenic risk scores? How might a future study address health equity concerns?</li>
+  </ul>
+
+  <div class="box tip"><span class="box-icon">💡</span><p>A strong Future Directions section synthesizes the results and discussion to provide a reader with next steps. Explain <em>why</em> each direction is the logical next step given your specific results, and what you would expect to find.</p></div>
+</div>
+
+
+
