@@ -152,12 +152,13 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   <a href="#step5">Step 5</a>
   <a href="#figures">Figures</a>
   <a href="#writeup">Write-up</a>
-    <a href="#future-directions">Future Directions</a>
+  <a href="#future-directions">Future Directions</a>
+  <a href="#submission">Submission</a>
 </nav>
 
 <!-- ═══════════════════════════════════ HERO -->
 <div class="hero">
-  <div class="hero-label">QBIO 475 · Statistical and Evolutionary Genetics · Fall 2026</div>
+  <div class="hero-label">QBIO 475 · Statistical and Evolutionary Genetics · Fall 2027</div>
   <h1>Cancer PopGen<br>Project Guide</h1>
   <p>A reference for navigating the data pipeline — from the GWAS Catalog through allele frequency computation, F<sub>ST</sub>, Watterson's θ, and nucleotide diversity (π). The code is yours to write; this guide explains what each step needs to accomplish and what to watch out for along the way.</p>
   <div class="pill-row">
@@ -167,7 +168,7 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
     <span class="pill">1000 Genomes</span>
     <span class="pill">snp151 · hg38</span>
     <span class="pill">ggplot2</span>
-    <span class="pill">Due Dec 15 · 1 pm</span>
+    <span class="pill">Due during Final Exam Week · Brightspace</span>
   </div>
 </div>
 
@@ -544,7 +545,7 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
       <ol style="margin:10px 0 10px 20px;line-height:2">
         <li>For each super-population, load the frq.count file for your focal chromosome(s) and identify every biallelic position with complete allele counts.</li>
         <li>Exclude any position whose chromosome and coordinate appear anywhere in your GWAS Catalog table.</li>
-        <li>Randomly sample up to 1,000 positions without replacement from the remaining pool. Save five separate sets (e.g., <code>null_AFR</code> through <code>null_SAS</code>). Set and report a random seed. If a pool has fewer than 1,000 eligible sites, use all of them and report the number.</li>
+        <li>Randomly sample up to 1,000 positions without replacement from the remaining pool. Save five separate sets (e.g., <code>null_AFR</code> through <code>null_SAS</code>). Set a random seed and report it in your Methods. You may use the same seed for all five populations or a different seed per population — either is acceptable as long as you report what you used so your results are reproducible.</li>
       </ol>
       <p>Use each population’s Set 1 for its random MAF histogram, θ<sub>W</sub>, and π. Do not combine the five sets for these within-population summaries.</p>
       <div class="box tip"><span class="box-icon">💡</span><p><strong>No MAF filter.</strong> Do not apply a MAF &gt; 0.10 cutoff to the null set. Filtering the null but not the associated set would skew comparisons from the start. Sample freely and let the data show the actual frequency distribution of random background SNPs.</p></div>
@@ -558,7 +559,7 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
       <p>For each of the 10 population pairs, create a separate random set of positions that are present and have complete allele counts in <em>both</em> populations. Do not take the union of Set 1 samples or compare different positions between the two populations within a pair.</p>
       <ol style="margin:10px 0 10px 20px;line-height:2">
         <li>For each pair, find the intersection of eligible genomic positions: same chromosome and coordinate, complete allele counts in both populations, and not found anywhere in the GWAS Catalog.</li>
-        <li>Randomly sample up to 1,000 shared positions without replacement. Use that exact position list to calculate per-SNP F<sub>ST</sub> for both members of the pair. Save one Set 2 per pair and report its size.</li>
+        <li>Randomly sample up to 1,000 shared positions without replacement. Use that exact position list to calculate per-SNP F<sub>ST</sub> for both members of the pair. Save one Set 2 per pair and report its size. You may use the same seed across all 10 pairs or a different seed per pair — report whichever you choose in your Methods.</li>
       </ol>
       <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Sample from the frq.count files, not a list of rsIDs.</strong> Most background positions do not have GWAS Catalog rsIDs. Exclude known GWAS-associated positions by chromosome and coordinate, not by rsID alone.</p></div>
     </div>
@@ -587,14 +588,17 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Negative F<sub>ST</sub> values.</strong> The estimator can return small negative values due to sampling noise when within-population variance exceeds between-population variance. True F<sub>ST</sub> is bounded between 0 and 1. Floor negative values at 0, report in your Methods that you did this, and note how much the mean F<sub>ST</sub> changes before versus after flooring.</p></div>
 
   <h3>Watterson's θ (theta)</h3>
-  <p>Watterson's θ estimates the population-scaled mutation rate from the number of segregating sites. For a set of S segregating sites observed in a sample of n chromosomes:</p>
+  <p>Watterson's θ estimates the population-scaled mutation rate from the number of segregating sites. For a panel containing <strong>L analyzed sites</strong>, let <strong>S</strong> be the number of sites that are segregating within the population and <strong>n</strong> be the number of sampled chromosomes:</p>
   <div class="formula">
     a<sub>n</sub> = 1 + 1/2 + 1/3 + … + 1/(n−1)   &nbsp;&nbsp; (harmonic number)<br>
-    θ<sub>W</sub> = S / a<sub>n</sub>
+    θ<sub>W,total</sub> = S / a<sub>n</sub><br>
+    θ<sub>W,site</sub> = S / (a<sub>n</sub> × L)
   </div>
-  <p>θ<sub>W</sub> summarizes diversity in terms of how many variable sites you observe, normalized for sample size. A higher θ<sub>W</sub> means more polymorphic sites. Compute this separately for your associated SNP set and your random SNP set within each super-population. Because your SNP sets are pre-selected (not a random genomic window), interpret θ<sub>W</sub> as a relative measure comparing variant classes, not as an absolute population parameter.</p>
+  <p>A site contributes to <strong>S</strong> only when both alleles have nonzero counts in that population. A site that is fixed in that population remains in <strong>L</strong> but does not contribute to S. Compute θ<sub>W,site</sub> separately for the associated and random panels within each super-population. Because these are pre-selected panels rather than random genomic windows, interpret the value as a normalized comparison among the analyzed sites, not as an absolute genome-wide population parameter.</p>
 
-  <div class="box tip"><span class="box-icon">💡</span><p><strong>S is just your count of SNPs in that set.</strong> Every site in your frq.count-matched set is by definition segregating (it has two alleles present). So S = number of sites in your set for that population. The tricky part is computing the harmonic number a<sub>n</sub> — you can do this in R with <code>sum(1/seq(1, n-1))</code> where n is <code>N_CHR</code> for that population.</p></div>
+  <div class="box watch"><span class="box-icon">⚠️</span><p><strong>Do not divide θ<sub>W,total</sub> by S.</strong> Doing so gives 1/a<sub>n</sub> and removes the variation you are trying to compare. Normalize by <strong>L, the total number of analyzed sites</strong>. If the associated and random panels contain different numbers of sites, their total θ<sub>W</sub> values are not directly comparable; use θ<sub>W,site</sub>.</p></div>
+
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Keep fixed sites in the denominator.</strong> The allele-count files may contain a position with two possible alleles even when only one allele is observed in a particular super-population. Retain that position in L. Count it in S only if both observed allele counts are greater than zero. Compute the harmonic number in R with <code>sum(1/seq_len(n - 1))</code>, where n is <code>N_CHR</code> for that population.</p></div>
 
   <h3>Nucleotide Diversity (π)</h3>
   <p>Nucleotide diversity (π) is the average number of pairwise nucleotide differences per site between any two randomly chosen sequences. For a single biallelic site, using the alternate allele count (<strong>AC</strong>) and the total number of alleles (<strong>AN</strong>) directly from your frq.count data:</p>
@@ -605,11 +609,15 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   <div class="formula">
     π<sub>site</sub> = 2 × AC × (AN − AC) / [AN × (AN − 1)]
   </div>
-  <p>This counts all discordant pairs across the AN chromosomes and normalizes by the total number of possible pairs AN(AN − 1). Average π<sub>site</sub> across all sites in your SNP set to get mean nucleotide diversity (π̄) for that set and population. This is directly computable from the AC and AN columns you already have from Step 3.</p>
+  <p>This counts all discordant pairs across the AN chromosomes and normalizes by the total number of possible pairs AN(AN − 1). For each population and variant panel, calculate mean nucleotide diversity over the <strong>same L analyzed sites</strong> used for θ<sub>W,site</sub>:</p>
+  <div class="formula">
+    π̄ = (1/L) × Σ π<sub>site</sub>
+  </div>
+  <p>Fixed sites contribute π<sub>site</sub> = 0 but remain in L. Using the same site denominator for θ<sub>W,site</sub> and π̄ makes the two panels comparable and prevents panel size alone from determining the result.</p>
 
   <div class="box tip"><span class="box-icon">💡</span><p><strong>π vs 2pq.</strong> Using allele frequencies p = AC/AN and q = 1 − p, the formula above is equivalent to 2pq × AN/(AN−1). For large sample sizes (AN in the hundreds, as in 1000 Genomes) the correction factor AN/(AN−1) is very close to 1, so π ≈ 2pq. The true pairwise π is slightly preferred because it scales the count of discordant pairs by the exact number of possible pairs, rather than the approximation from random-mating expected heterozygosity. Both are sensitive to intermediate-frequency variants and both contrast naturally with θ<sub>W</sub>, which is sensitive to rare variants.</p></div>
 
-  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Compute both θ<sub>W</sub> and π for associated and random SNPs in all five super-populations.</strong> Key comparisons to make: (1) Are associated variants more or less diverse than the random background within each population? (2) Do θ<sub>W</sub> and π tell the same story, or do they diverge — and what would that divergence mean given how each statistic is calculated? (3) Which super-population shows the highest nucleotide diversity for cancer-associated loci?</p></div>
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Compute θ<sub>W,site</sub> and mean π for associated and random SNPs in all five super-populations.</strong> For each bar, report L and S. Key comparisons to make: (1) Are associated variants more or less diverse than the random background within each population? (2) Do θ<sub>W,site</sub> and π̄ tell the same story, or do they diverge — and what would that divergence mean given how each statistic is calculated? (3) Which super-population shows the highest nucleotide diversity for cancer-associated loci?</p></div>
 
   <div class="box tip"><span class="box-icon">💡</span><p>θ<sub>W</sub> and π are related but not identical. θ<sub>W</sub> depends only on how <em>many</em> sites are variable, while π depends on how <em>common</em> each variant is. A SNP set dominated by rare variants will have a higher θ<sub>W</sub> relative to π; a set enriched for intermediate-frequency variants will have the reverse. The contrast between them is itself informative about the shape of the allele frequency spectrum — and connects directly to what you saw in Figures 1 and 2.</p></div>
 </div>
@@ -760,7 +768,7 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
 
   <h3>Figure 3 — Watterson’s θ<sub>W</sub> and nucleotide diversity (π)</h3>
   <div class="assign">📋 Assigned to: _______________ (required for all groups)</div>
-  <p>Show θ<sub>W</sub> and mean per-site π for associated and Set 1 random SNPs in each super-population. Use two side-by-side panels with grouped bars (associated and random within each population). Match the number of sites for θ<sub>W</sub> comparisons, or report a clearly defined per-site value. Include site counts in the caption. The example values below are schematic, not expected results.</p>
+  <p>Show θ<sub>W,site</sub> and mean per-site π for associated and Set 1 random SNPs in each super-population. Use two side-by-side panels with grouped bars (associated and random within each population). Normalize both statistics over the total number of analyzed sites L, including fixed sites, and report L and S in the caption. The example values below are schematic, not expected results.</p>
   <div class="fig-wrap">
     <svg class="mock" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic two-panel grouped bar chart comparing Watterson's theta and nucleotide diversity for associated and random SNPs across five populations. Values are illustrative only.">
       <rect width="760" height="300" fill="white"/>
@@ -783,12 +791,13 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
       <rect x="380" y="257" width="12" height="10" fill="#3A86C8"/><text x="398" y="266" font-size="9" fill="#50504a">Random (Set 1)</text>
       <text x="380" y="286" text-anchor="middle" font-size="9" fill="#777">Illustrative values only; use a suitable scale for each panel.</text>
     </svg>
-    <p class="fig-caption"><strong>Figure 3</strong> — Panel A: θ<sub>W</sub> for associated and Set 1 random SNPs. Panel B: mean per-site π for those sets. Values are illustrative. Report site counts and match site counts for θ<sub>W</sub> comparisons.</p>
+    <p class="fig-caption"><strong>Figure 3</strong> — Panel A: θ<sub>W,site</sub> = S/(a<sub>n</sub>L) for associated and Set 1 random SNPs. Panel B: mean π across the same L analyzed sites. Values are illustrative. Report L and S for every population and variant panel.</p>
   </div>
 
   <h3>Figure 4 — F<sub>ST</sub> of associated variants (boxplot + mean heatmap)</h3>
   <div class="assign">📋 Assigned to: _______________ </div>
   <p>Compute pairwise F<sub>ST</sub> for all 10 population pairs across your associated SNPs. Show the distribution of per-SNP F<sub>ST</sub> values as boxplots (one box per pair) and summarize mean F<sub>ST</sub> as a symmetric heatmap. Comment on which pairs are most and least differentiated and whether any pattern reflects known demographic history.</p>
+  <div class="box tip"><span class="box-icon">💡</span><p><strong>Show outliers and go beyond the mockup.</strong> The guide mockup is a minimal layout guide — your figure should be fully polished. In ggplot2, <code>geom_boxplot()</code> shows outliers by default; keep them visible, since SNPs with unusually high F<sub>ST</sub> are biologically interesting. Consider overlaying jittered points (<code>geom_jitter()</code>) if your SNP count is small enough to show individual values. Label axes clearly (population pair on x, F<sub>ST</sub> on y) and report the number of SNPs per set in your caption.</p></div>
   
   <div class="fig-wrap">
     <svg class="mock" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,system-ui,sans-serif">
@@ -1055,12 +1064,12 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
     <p class="fig-caption"><strong>Figure 5</strong> — Overlaid, non-stacked histograms of per-SNP F<sub>ST</sub> for associated and pair-specific random common SNPs. All 10 pairwise facets should appear in your final figure.</p>
   </div>
 
-
-
+</div>
 
 <div class="section" id="writeup">
   <div class="sec-label">Write-up · Paper Sections</div>
   <h2>Paper Write-up Guide</h2>
+  <div class="box req"><span class="box-icon">📄</span><p><strong>Length limit: 12 double-spaced pages.</strong> The title page and References do not count toward this limit. Figures, captions, and all other paper sections do count. Papers that exceed the limit may receive a grade penalty.</p></div>
   <p>Each section of the paper is worth <strong>20 points</strong> and is written individually or in pairs. Groups of 4 have four 20-pt writing sections (Abstract, Introduction, Discussion, Limitations). Groups of 5 have a fifth section — <strong>Future Directions</strong> — so that every member has a section to own.</p>
 
   <h3>Abstract</h3>
@@ -1071,7 +1080,7 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   <div class="assign">📋 Group of 4: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; Groups of 5: same</div>
   <p>Introduce the biological and population genetics background. At a minimum address: What is the cancer and why is it important? What age groups and populations does it affect? What has GWAS found so far, and in which populations? What do we have left to learn? Why might allele frequencies differ across populations? End with 3–4 sentences describing what you did: <em>"In this study, we use XXX data and show XXX."</em></p>
 
-  <h3>Methods</h3>
+  <h3>Materials and Methods</h3>
   <div class="assign">📋 All members contribute — 8 pts each</div>
   <p>Describe how you processed the data: GWAS Catalog filtering, coordinate mapping, allele frequency computation, F<sub>ST</sub> calculation, θ<sub>W</sub> and π computation, random SNP sampling, and figure generation. Be specific about tools (R, Python, vcftools) and parameter choices.</p>
 
@@ -1093,7 +1102,6 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   </ul>
 
   <div class="box tip"><span class="box-icon">💡</span><p>A strong Limitations section identifies the assumptions in your methods and explains how they may have affected your results. </p></div>
-</div>
 
   <h3 id="future-directions">Future Directions <span style="font-size:13px;font-weight:400;color:var(--red);margin-left:8px;">Groups of 5 only — 20 pts</span></h3>
   <div class="assign" style="background:color-mix(in srgb,var(--red) 8%,transparent);">📋 Groups of 5: 1 person solo (20 pts) or pair (10 pts each) &nbsp;·&nbsp; <strong>Groups of 4: not required</strong></div>
@@ -1107,7 +1115,38 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   </ul>
 
   <div class="box tip"><span class="box-icon">💡</span><p>A strong Future Directions section synthesizes the results and discussion to provide a reader with next steps. Explain <em>why</em> each direction is the logical next step given your specific results, and what you would expect to find.</p></div>
+
+  <h3>Conclusion</h3>
+  <div class="assign">📋 Group section</div>
+  <p>Briefly state the principal findings, what they do and do not establish, and the main biological or analytical takeaway. Do not introduce new analyses or claims in the Conclusion.</p>
+
+  <h3>References</h3>
+  <div class="assign">📋 Group section</div>
+  <p>Cite appropriate primary scientific literature as well as the GWAS Catalog, 1000 Genomes Project, software, and other data resources used in the analysis. References do not count toward the 12-page limit.</p>
 </div>
 
+<div class="section" id="submission">
+  <div class="sec-label">Submission · Formatting and Course Policies</div>
+  <h2>Final Paper Requirements</h2>
 
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Requirement</th><th>Policy</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Format and length</strong></td><td>No more than 12 double-spaced pages, excluding the title page and References.</td></tr>
+        <tr><td><strong>Required sections</strong></td><td>Abstract, Introduction, Materials and Methods, Results, Discussion, Conclusion, and References. Include the additional assigned Limitations and, for groups of five, Future Directions sections described above.</td></tr>
+        <tr><td><strong>Submission</strong></td><td>Submit the final group paper through Brightspace during Final Exam Week. Use the exact deadline shown in Brightspace.</td></tr>
+        <tr><td><strong>Late work</strong></td><td><strong>Four points will be deducted for every hour the paper is submitted after the deadline.</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box req"><span class="box-icon">✍️</span><p><strong>AI and authorship policy.</strong> The paper must present a critical analysis supported by appropriate primary scientific literature and plots, and all writing must be in your own words. AI-based tools may be used only for limited support, such as brainstorming, editing, or clarification. Papers that are substantially or entirely generated by AI are not permitted and may receive a grade penalty at the instructor’s discretion. If you are uncertain whether a proposed use is allowed, ask the instructional team before submitting.</p></div>
+
+  <div class="box goal"><span class="box-icon">🎯</span><p><strong>Purpose of the final paper.</strong> This document is the culmination of the group project and will be used to assess mastery of course concepts. The paper should make a clear, evidence-supported argument rather than simply reproducing pipeline output.</p></div>
+</div>
+
+</div>
+</body>
+</html>
 
