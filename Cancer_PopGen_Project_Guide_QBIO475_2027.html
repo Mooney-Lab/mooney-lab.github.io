@@ -22,6 +22,9 @@
   --amberl: #fef8ed;
   --blue:   #1e4a8a;
   --bluel:  #edf2fb;
+  --code-bg:#171b1a;
+  --code-fg:#f4f3ee;
+  --code-dim:#b8b6ad;
   --mono:   'DM Mono', monospace;
   --sans:   'DM Sans', system-ui, sans-serif;
   box-sizing: border-box;
@@ -92,11 +95,27 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--sf2);border:1px s
 .box p{margin:0;color:var(--ink);}
 
 /* FILE LAYOUT */
-.file-block{background:var(--ink);color:#e8e6dc;font-family:var(--mono);font-size:12.5px;line-height:1.9;border-radius:3px;padding:18px 20px;margin:14px 0;overflow-x:auto;}
+.file-block{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:12.5px;line-height:1.9;border:1px solid #3b4441;border-radius:3px;padding:18px 20px;margin:14px 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;}
 .file-block .hdr{color:#7ec8c4;font-weight:500;}
-.file-block .dim{color:#6a6858;}
+.file-block .dim{color:var(--code-dim);}
 .file-block .hi{color:#f0b85c;}
 .file-block .grn{color:#8ecb8e;}
+
+/* ACCESSIBLE JOIN SCHEMATIC */
+.join-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:22px 0;}
+.join-card{background:var(--sf);border:1px solid var(--bd);border-top:4px solid var(--blue);border-radius:4px;padding:16px;min-width:0;}
+.join-card.coord{border-top-color:var(--teal);}
+.join-card.counts{border-top-color:var(--red);}
+.join-card h4{margin:0 0 8px;color:var(--ink);font-family:var(--sans);font-size:15px;text-transform:none;letter-spacing:0;}
+.join-card p{font-size:13px;line-height:1.5;margin-bottom:10px;color:var(--mid);}
+.join-fields{list-style:none;padding:0;margin:0;display:grid;gap:6px;}
+.join-fields li{margin:0;padding:7px 8px;background:var(--sf2);border:1px solid var(--bd);border-radius:2px;font-family:var(--mono);font-size:11px;color:var(--ink);line-height:1.4;}
+.join-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:92px;color:var(--ink);}
+.join-arrow .arrow{font-size:28px;line-height:1;color:var(--ink);}
+.join-key{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:3px;padding:4px 7px;text-align:center;white-space:nowrap;}
+.join-result{background:var(--amberl);border:2px solid var(--amber);border-radius:4px;padding:16px 18px;margin:18px 0 26px;}
+.join-result h4{margin:0 0 7px;color:var(--ink);font-family:var(--sans);font-size:15px;text-transform:none;letter-spacing:0;}
+.join-result p{margin:0;font-size:13.5px;color:var(--ink);}
 
 /* TABLE */
 .tbl-wrap{overflow-x:auto;margin:14px 0;}
@@ -136,6 +155,9 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
   .step{flex-direction:column;gap:10px;}
   .pipe{flex-wrap:wrap;}
   .pipe-item{border-right:none;border-bottom:1px solid var(--bd);min-width:45%;}
+  .join-flow{grid-template-columns:1fr;}
+  .join-arrow{min-width:0;min-height:66px;}
+  .join-arrow .arrow{transform:rotate(90deg);}
 }
 </style>
 </head>
@@ -249,6 +271,8 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
 
   <h3>snp151.txt.gz (UCSC hg38 dbSNP)</h3>
   <p><strong>No header row. Tab-separated. Large (~7 GB compressed.</strong>) The columns are at fixed zero-based positions. When you write your output file you will need to <strong>assign your own column names</strong> — we suggest the names below so they are easier to work with downstream. Only five columns matter for this project:</p>
+  <p>Download the hg38 dbSNP build 151 table from UCSC:</p>
+  <div class="file-block"><span class="hdr">wget https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/snp151.txt.gz</span></div>
   <div class="file-block">
 <span class="dim"># Raw file — NO header. Columns shown with zero-based index:</span>
 
@@ -387,7 +411,55 @@ hr{border:none;border-top:1px solid var(--bd);margin:52px 0;}
 
   <div class="box goal" style="margin-top:28px"><span class="box-icon">🗺️</span><p><strong>How the three files join together.</strong> snp151.txt is purely a coordinate lookup — it does not contain allele counts. The two-step join below is the only way to connect a GWAS rsID to AC and AN values.</p></div>
 
-  <div style="margin:20px 0;overflow-x:auto">
+  <div class="join-flow" role="group" aria-label="Two-step join connecting GWAS Catalog variants to 1000 Genomes allele counts">
+    <div class="join-card">
+      <h4>1. GWAS Catalog</h4>
+      <p>Identifies the associated variant and reported risk allele.</p>
+      <ul class="join-fields">
+        <li><strong>rsID</strong>: rs1333049</li>
+        <li><strong>chromosome</strong>: 9</li>
+        <li><strong>risk allele</strong>: C</li>
+      </ul>
+    </div>
+
+    <div class="join-arrow" aria-label="Join GWAS Catalog to snp151 using rsID">
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="join-key">JOIN: rsID</span>
+    </div>
+
+    <div class="join-card coord">
+      <h4>2. snp151 coordinate map</h4>
+      <p>Translates the rsID into the genomic coordinate used by the count files.</p>
+      <ul class="join-fields">
+        <li><strong>rsID</strong>: rs1333049</li>
+        <li><strong>chrom</strong>: chr9</li>
+        <li><strong>posEnd</strong>: 22125504</li>
+      </ul>
+    </div>
+
+    <div class="join-arrow" aria-label="Join snp151 to allele count files using chromosome and position">
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="join-key">JOIN: chr + posEnd = CHROM + POS</span>
+    </div>
+
+    <div class="join-card counts">
+      <h4>3. 1000 Genomes *.frq.count</h4>
+      <p>Supplies population-specific allele identities, counts, and chromosome total.</p>
+      <ul class="join-fields">
+        <li><strong>CHROM</strong>: 9</li>
+        <li><strong>POS</strong>: 22125504</li>
+        <li><strong>counts</strong>: A:314, C:694</li>
+        <li><strong>AN / N_CHR</strong>: 1008</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="join-result">
+    <h4>Joined result: one population-specific row per SNP</h4>
+    <p><code>rsID</code> + chromosome + position + risk allele + allele identities and counts + AN. From this row, calculate each allele frequency as count/AN, MAF as min(p, 1 − p), and the reported risk-allele frequency by matching the GWAS risk allele to the counted allele.</p>
+  </div>
+
+  <div hidden aria-hidden="true" style="margin:20px 0;overflow-x:auto">
     <table style="border-collapse:collapse;font-size:12px;font-family:var(--mono);width:100%;min-width:720px">
       <thead>
         <tr>
